@@ -21,7 +21,9 @@
 // needed for isolated vertices. topologicalSort() (Kahn's algorithm)
 // returns a valid dependency order, or an empty vector when the graph
 // has a cycle; isCyclic() answers the same question directly (DFS,
-// three-colour marking), including self-loops. reverse() returns the
+// three-colour marking), including self-loops. isUndirected() reports
+// whether every edge has its reverse, so the graph behaves as
+// undirected even though its edges were added one direction at a time. reverse() returns the
 // transpose: every edge flipped, weights preserved, original untouched.
 // connectedComponents() groups vertices joined by an edge in either
 // direction (weakly connected components), ignoring edge direction.
@@ -363,6 +365,21 @@ public:
             if (!done.count(v) && hasCycleFrom(v, visiting, done)) return true;
         }
         return false;
+    }
+
+    // Symmetry check: true when every edge has its reverse, so the
+    // graph behaves as undirected even though its edges were added
+    // one direction at a time — the counterpart of reverse(), which
+    // builds the transpose, and of addUndirectedEdge(), which adds
+    // both directions up front. A self-loop is its own reverse, and
+    // an empty graph is vacuously undirected.
+    bool isUndirected() const {
+        for (const auto& pair : adjacency_) {
+            for (const T& n : pair.second) {
+                if (!hasEdge(n, pair.first)) return false;
+            }
+        }
+        return true;
     }
 
     // Weakly connected components: groups of vertices joined by an

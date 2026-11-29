@@ -221,6 +221,9 @@ int main() {
               << ", hasEdge(C,B)=" << roads.hasEdge("C", "B") << "\n";
     std::cout << "removeUndirectedEdge(B, C) again -> " << roads.removeUndirectedEdge("B", "C")
               << ", removeUndirectedEdge(A, Z) missing -> " << roads.removeUndirectedEdge("A", "Z") << "\n";
+    std::cout << "isUndirected: roads=" << roads.isUndirected()
+              << " (built with addUndirectedEdge), cyclic=" << cyclic.isUndirected()
+              << " (one-way 1->2->3->1 cycle)\n";
     std::cout << "unweighted edge weight: " << roads.edgeWeight("A", "B")
               << ", missing edge weight: " << roads.edgeWeight("A", "C") << "\n";
 

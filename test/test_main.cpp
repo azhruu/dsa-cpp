@@ -456,6 +456,22 @@ void testGraph() {
     CHECK(!roads.removeUndirectedEdge("B", "C"));  // already gone
     CHECK(!roads.removeUndirectedEdge("A", "Z"));   // never existed
 
+    // isUndirected(): every edge has its reverse. The main graph is
+    // directed (1->2 with no 2->1), roads was built with
+    // addUndirectedEdge, a self-loop is its own reverse, and an empty
+    // graph is vacuously undirected. Adding the missing reverse
+    // direction turns a one-way edge into a symmetric pair.
+    CHECK(!graph.isUndirected());
+    CHECK(roads.isUndirected());
+    CHECK(emptyGraph.isUndirected());
+    CHECK(selfLoop.isUndirected());
+    Graph<int> almost;
+    almost.addUndirectedEdge(1, 2);
+    almost.addEdge(2, 3);                    // one-way edge breaks it
+    CHECK(!almost.isUndirected());
+    almost.addEdge(3, 2);                    // reverse added: symmetric again
+    CHECK(almost.isUndirected());
+
     // clear() empties the graph — vertices, edges and weights — and
     // the same instance can be built up again afterwards.
     graph.clear();
