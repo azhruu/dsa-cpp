@@ -27,3 +27,4 @@ Each item lands as one complete, tested change.
 - [x] Graph inNeighbours() lists every predecessor of a vertex, complementing neighbours() (polish)
 - [x] Graph isolatedVertices() lists vertices with no edges in or out, complementing connectedComponents() (polish)
 - [x] Graph isUndirected() symmetry query — true when every edge has its reverse (self-loops count as their own reverse, empty graph is vacuously undirected) (polish)
+- [x] Graph bfsDistances() hop-count query — distance in edges from a start vertex to every other vertex (-1 when unreachable), the unweighted counterpart of dijkstra() (polish)

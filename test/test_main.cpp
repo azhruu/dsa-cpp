@@ -325,6 +325,21 @@ void testGraph() {
     CHECK(graph.bfs(99).empty());              // missing start
     CHECK(graph.dfs(99).empty());
 
+    // bfsDistances(): hop counts from 1 — 2 and 3 are one edge away,
+    // 4 (via 2) and 5 (via 3) are two away, 6 is three away.
+    const std::map<int, int> hops = graph.bfsDistances(1);
+    CHECK(hops.at(1) == 0);
+    CHECK(hops.at(2) == 1);
+    CHECK(hops.at(3) == 1);
+    CHECK(hops.at(4) == 2);
+    CHECK(hops.at(5) == 2);
+    CHECK(hops.at(6) == 3);
+    CHECK(graph.bfsDistances(99).empty());     // missing start
+    Graph<int> split;
+    split.addEdge(1, 2); split.addVertex(3);   // 3 is unreachable from 1
+    CHECK(split.bfsDistances(1).at(3) == -1);
+    CHECK(split.bfsDistances(1).at(2) == 1);
+
     CHECK(graph.hasPath(1, 6));            // 1->2->4->6 and 1->3->5->6
     CHECK(graph.hasPath(1, 5));
     CHECK(!graph.hasPath(6, 1));           // directed: no way back

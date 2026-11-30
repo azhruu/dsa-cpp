@@ -154,6 +154,10 @@ int main() {
     std::cout << "graph:      " << graph.toString() << "\n";
     std::cout << "BFS from 1: " << join(graph.bfs(1)) << "\n";
     std::cout << "DFS from 1: " << join(graph.dfs(1)) << "\n";
+    auto hops = graph.bfsDistances(1);         // hop counts, unweighted
+    std::cout << "hop distances from 1: ";
+    for (const int& v : graph.vertices()) std::cout << v << "=" << hops[v] << " ";
+    std::cout << "(missing start gives " << graph.bfsDistances(99).size() << " entries)\n";
     std::cout << "vertices=" << graph.vertexCount() << ", edges=" << graph.edgeCount()
               << ", hasEdge(1,3)=" << graph.hasEdge(1, 3)
               << ", hasEdge(3,1)=" << graph.hasEdge(3, 1) << "\n";

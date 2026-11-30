@@ -17,6 +17,8 @@
 // addUndirectedEdge adds both directions. BFS returns vertices in
 // breadth-first visit order, DFS in depth-first (preorder) visit order;
 // both return an empty vector when the start vertex is not in the graph.
+// bfsDistances() gives the hop count from a start vertex to every other
+// vertex (-1 when unreachable), the unweighted counterpart of dijkstra().
 // Vertices are created on demand by addEdge, so addVertex is only
 // needed for isolated vertices. topologicalSort() (Kahn's algorithm)
 // returns a valid dependency order, or an empty vector when the graph
@@ -299,6 +301,31 @@ public:
             }
         }
         return order;
+    }
+
+    // Hop distances from start: the number of edges on the cheapest
+    // unweighted route to every vertex — 0 for start itself, -1 for
+    // vertices unreachable from start, and an empty map when start is
+    // missing. The unweighted counterpart of dijkstra(): BFS layers
+    // give the distances directly, without weights or a heap.
+    std::map<T, int> bfsDistances(const T& start) const {
+        std::map<T, int> dist;
+        if (!hasVertex(start)) return dist;
+        for (const T& v : vertices()) dist[v] = -1;
+        dist[start] = 0;
+        std::queue<T> q;
+        q.push(start);
+        while (!q.empty()) {
+            T cur = q.front();
+            q.pop();
+            for (const T& n : adjacency_.at(cur)) {
+                if (dist[n] == -1) {
+                    dist[n] = dist[cur] + 1;
+                    q.push(n);
+                }
+            }
+        }
+        return dist;
     }
 
     // Reachability: true when a directed path exists from start to
