@@ -28,3 +28,4 @@ Each item lands as one complete, tested change.
 - [x] Graph isolatedVertices() lists vertices with no edges in or out, complementing connectedComponents() (polish)
 - [x] Graph isUndirected() symmetry query — true when every edge has its reverse (self-loops count as their own reverse, empty graph is vacuously undirected) (polish)
 - [x] Graph bfsDistances() hop-count query — distance in edges from a start vertex to every other vertex (-1 when unreachable), the unweighted counterpart of dijkstra() (polish)
+- [x] Graph sourceVertices()/sinkVertices() entry and exit points — in-degree 0 / out-degree 0, complementing isolatedVertices() (polish)

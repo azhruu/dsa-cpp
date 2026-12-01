@@ -192,6 +192,11 @@ int main() {
     }
     std::cout << "isolated:   " << join(islands.isolatedVertices())
               << " (vertex 6: added but joined to nothing)\n";
+    std::cout << "sources:    " << join(islands.sourceVertices())
+              << " (in-degree 0: entry points), sinks: "
+              << join(islands.sinkVertices()) << " (out-degree 0: where paths end)\n";
+    std::cout << "main graph sources: " << join(graph.sourceVertices())
+              << ", sinks: " << join(graph.sinkVertices()) << "\n";
     Graph<int> emptyGraph;
     std::cout << "(empty graph: " << emptyGraph.connectedComponents().size()
               << " components)\n";

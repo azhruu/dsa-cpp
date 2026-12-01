@@ -394,6 +394,23 @@ void testGraph() {
     CHECK(vecEq(targetOnly.isolatedVertices(), std::vector<int>{3}));
     // 2 is only ever a target, so it is not isolated either.
 
+    // sourceVertices()/sinkVertices(): entry and exit points. Sources
+    // have in-degree 0, sinks out-degree 0; an isolated vertex is
+    // both, and a self-loop makes a vertex neither.
+    CHECK(vecEq(graph.sourceVertices(), std::vector<int>{1}));
+    CHECK(vecEq(graph.sinkVertices(), std::vector<int>{6}));
+    CHECK(vecEq(islands.sourceVertices(), std::vector<int>{1, 4, 6, 8}));
+    CHECK(vecEq(islands.sinkVertices(), std::vector<int>{3, 5, 6, 7}));
+    CHECK(emptyGraph.sourceVertices().empty());
+    CHECK(emptyGraph.sinkVertices().empty());
+    // Self-loop vertex 1 is neither a source nor a sink; vertex 2,
+    // with no edges at all, is both.
+    CHECK(vecEq(selfLoopOnly.sourceVertices(), std::vector<int>{2}));
+    CHECK(vecEq(selfLoopOnly.sinkVertices(), std::vector<int>{2}));
+    // 2 is only ever a target: a sink, not a source.
+    CHECK(vecEq(targetOnly.sourceVertices(), std::vector<int>{1, 3}));
+    CHECK(vecEq(targetOnly.sinkVertices(), std::vector<int>{2, 3}));
+
     // reverse() (transpose): every edge flips direction, vertices and
     // weights are kept, and the original graph is untouched.
     Graph<int> reversed = graph.reverse();

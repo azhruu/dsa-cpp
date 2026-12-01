@@ -30,6 +30,8 @@
 // connectedComponents() groups vertices joined by an edge in either
 // direction (weakly connected components), ignoring edge direction.
 // isolatedVertices() lists the vertices with no edges in or out.
+// sourceVertices()/sinkVertices() list the entry and exit points
+// (in-degree 0 / out-degree 0); an isolated vertex is both at once.
 //
 // Weighted edges (addWeightedEdge) carry a non-negative double weight
 // for Dijkstra's algorithm. Edges added with plain addEdge count as
@@ -205,6 +207,31 @@ public:
         for (const auto& pair : adjacency_) {
             if (!pair.second.empty()) continue;  // has outgoing edges
             if (inDegree(pair.first) == 0) out.push_back(pair.first);
+        }
+        return out;
+    }
+
+    // Source vertices: vertices with no edges arriving (in-degree 0),
+    // the entry points of the graph — where a traversal or a
+    // topological sort starts. Sink vertices are the mirror image:
+    // vertices with no edges leaving (out-degree 0), where paths end.
+    // Both complement isolatedVertices(), which is the intersection
+    // of the two. Listed in sorted vertex order (vertices are stored
+    // in a map); an empty graph has neither. A self-loop makes a
+    // vertex neither a source nor a sink, and an isolated vertex is
+    // both at once.
+    std::vector<T> sourceVertices() const {
+        std::vector<T> out;
+        for (const auto& pair : adjacency_) {
+            if (inDegree(pair.first) == 0) out.push_back(pair.first);
+        }
+        return out;
+    }
+
+    std::vector<T> sinkVertices() const {
+        std::vector<T> out;
+        for (const auto& pair : adjacency_) {
+            if (pair.second.empty()) out.push_back(pair.first);
         }
         return out;
     }
