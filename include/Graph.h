@@ -37,7 +37,10 @@
 // for Dijkstra's algorithm. Edges added with plain addEdge count as
 // weight 1 in Dijkstra, so dijkstra() works on any graph; edgeWeight()
 // returns the stored weight, 1 for an unweighted edge, and infinity
-// when there is no edge at all. Dijkstra returns infinity for vertices
+// when there is no edge at all. setEdgeWeight() re-prices an existing
+// edge (weighted or unweighted) without removing it — addWeightedEdge
+// refuses duplicates, so this is the only one-call way to change a
+// cost. Dijkstra returns infinity for vertices
 // unreachable from the start, and shortestPath() returns an empty
 // vector when no path exists; shortestPathLength() gives just the
 // cheapest distance (infinity when unreachable) without building
@@ -94,6 +97,20 @@ public:
         bool first = addWeightedEdge(a, b, weight);
         bool second = addWeightedEdge(b, a, weight);
         return first || second;
+    }
+
+    // Re-prices an existing edge without removing it: addWeightedEdge
+    // refuses a duplicate edge, so without this the only way to
+    // change a weight was removeEdge + addWeightedEdge — two calls
+    // that briefly leave the edge gone. Returns false (and changes
+    // nothing) when the edge does not exist or the weight is
+    // negative (Dijkstra needs non-negative weights). Works on an
+    // unweighted edge too: it counts as weight 1 until it is priced.
+    bool setEdgeWeight(const T& from, const T& to, double weight) {
+        if (weight < 0) return false;
+        if (!hasEdge(from, to)) return false;
+        weights_[{from, to}] = weight;
+        return true;
     }
 
     // Weight of an edge: the stored weight, 1 for an unweighted edge,

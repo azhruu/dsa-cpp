@@ -235,6 +235,8 @@ int main() {
               << " (one-way 1->2->3->1 cycle)\n";
     std::cout << "unweighted edge weight: " << roads.edgeWeight("A", "B")
               << ", missing edge weight: " << roads.edgeWeight("A", "C") << "\n";
+    std::cout << "setEdgeWeight(A, B, 7) on an unweighted edge -> " << roads.setEdgeWeight("A", "B", 7)
+              << ", weight now " << roads.edgeWeight("A", "B") << "\n";
 
     std::cout << "\n=== Dijkstra shortest path ===\n";
     // Classic weighted example: A-B 4, A-C 2, B-C 1, B-D 5, C-D 8,
@@ -276,6 +278,11 @@ int main() {
               << join(map.shortestPath("A", "Z")) << " (cost 15)\n";
     std::cout << "after removeEdge(D, E): shortest path length A -> Z: "
               << fmtDist(map.shortestPathLength("A", "Z")) << "\n";
+    std::cout << "setEdgeWeight(D, Z, 1) -> " << map.setEdgeWeight("D", "Z", 1)
+              << ", shortest path A -> Z: " << join(map.shortestPath("A", "Z")) << " (cost 10)\n";
+    std::cout << "setEdgeWeight(A, Q, 3) missing edge -> " << map.setEdgeWeight("A", "Q", 3)
+              << ", setEdgeWeight(A, B, -2) negative -> " << map.setEdgeWeight("A", "B", -2)
+              << ", weight still " << map.edgeWeight("A", "B") << "\n";
 
     std::cout << "\nAll structures working OK\n";
     return 0;

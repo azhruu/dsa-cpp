@@ -544,6 +544,29 @@ void testDijkstra() {
     CHECK(!map.addWeightedEdge("A", "B", 9));  // duplicate edge rejected
     CHECK(map.edgeWeight("A", "B") == 4);      // weight unchanged
 
+    // setEdgeWeight() re-prices an existing edge without removing it:
+    // D->Z drops from 6 to 1, so the cheapest A -> Z becomes
+    // A-B-D-Z = 10 instead of A-B-D-E-Z = 14.
+    CHECK(map.setEdgeWeight("D", "Z", 1));
+    CHECK(map.edgeWeight("D", "Z") == 1);
+    CHECK(map.shortestPathLength("A", "Z") == 10);
+    CHECK(vecEq(map.shortestPath("A", "Z"),
+                std::vector<std::string>{"A", "B", "D", "Z"}));
+    CHECK(map.edgeCount() == 9);               // re-pricing adds no edge
+    CHECK(map.setEdgeWeight("D", "Z", 6));     // priced back: route is 14 again
+    CHECK(map.shortestPathLength("A", "Z") == 14);
+    // Rejected, weight unchanged either way: no such edge, and a
+    // negative weight (Dijkstra needs non-negative weights).
+    CHECK(!map.setEdgeWeight("A", "Q", 3));
+    CHECK(!map.setEdgeWeight("A", "B", -2));
+    CHECK(map.edgeWeight("A", "B") == 4);
+    // An unweighted edge (weight 1 by default) can be priced too.
+    Graph<std::string> roads;
+    roads.addEdge("A", "B");
+    CHECK(roads.edgeWeight("A", "B") == 1.0);
+    CHECK(roads.setEdgeWeight("A", "B", 7));
+    CHECK(roads.edgeWeight("A", "B") == 7);
+
     const std::map<std::string, double> dist = map.dijkstra("A");
     CHECK(dist.at("A") == 0);
     CHECK(dist.at("B") == 4);
