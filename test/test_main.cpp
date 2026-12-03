@@ -380,6 +380,21 @@ void testGraph() {
     oneWay.addEdge(1, 2); oneWay.addEdge(3, 1);  // 3 can reach 1, not vice versa
     CHECK(oneWay.connectedComponents().size() == 1);  // direction ignored
 
+    // isConnected(): the one-line form of the same question — true
+    // when the graph is a single weakly connected piece, edge
+    // direction ignored. An empty graph and a lone vertex count as
+    // connected; one isolated vertex beside others breaks it.
+    CHECK(graph.isConnected());
+    CHECK(oneWay.isConnected());           // one-way edges still join
+    CHECK(!islands.isConnected());         // four separate pieces
+    CHECK(emptyGraph.isConnected());       // vacuously: no pieces at all
+    Graph<int> lone;
+    lone.addVertex(1);
+    CHECK(lone.isConnected());
+    Graph<int> pair;
+    pair.addEdge(1, 2); pair.addVertex(3);  // 3 is isolated
+    CHECK(!pair.isConnected());
+
     // isolatedVertices(): no edges in or out. Only 6 qualifies here:
     // 7 and 8 are joined by an edge, and every other vertex has one.
     CHECK(vecEq(islands.isolatedVertices(), std::vector<int>{6}));

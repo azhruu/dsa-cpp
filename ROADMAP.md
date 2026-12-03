@@ -30,3 +30,4 @@ Each item lands as one complete, tested change.
 - [x] Graph bfsDistances() hop-count query — distance in edges from a start vertex to every other vertex (-1 when unreachable), the unweighted counterpart of dijkstra() (polish)
 - [x] Graph sourceVertices()/sinkVertices() entry and exit points — in-degree 0 / out-degree 0, complementing isolatedVertices() (polish)
 - [x] Graph setEdgeWeight() re-prices an existing edge (weighted or unweighted) without removing it — addWeightedEdge refuses duplicates, so this is the only one-call way to change a cost; rejects a missing edge or a negative weight (polish)
+- [x] Graph isConnected() weakly connected check — true when the whole graph is a single piece (direction ignored), the one-line form of connectedComponents().size() == 1; an empty graph and a lone vertex count as connected (polish)

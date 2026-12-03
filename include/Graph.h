@@ -30,6 +30,10 @@
 // connectedComponents() groups vertices joined by an edge in either
 // direction (weakly connected components), ignoring edge direction.
 // isolatedVertices() lists the vertices with no edges in or out.
+// isConnected() is the one-line form of that question: true when the
+// whole graph is a single weakly connected piece (an empty graph and
+// a lone vertex count as connected, an isolated vertex beside others
+// does not).
 // sourceVertices()/sinkVertices() list the entry and exit points
 // (in-degree 0 / out-degree 0); an isolated vertex is both at once.
 //
@@ -493,6 +497,17 @@ public:
             components.push_back(component);
         }
         return components;
+    }
+
+    // Weakly connected check: true when the whole graph is a single
+    // piece — at most one weakly connected component, edge direction
+    // ignored, so a one-way edge still joins its endpoints. The
+    // one-line answer to connectedComponents().size() == 1, for
+    // callers who only need yes or no. An empty graph and a single
+    // vertex are both connected (vacuously / trivially); a graph
+    // with an isolated vertex alongside others is not.
+    bool isConnected() const {
+        return connectedComponents().size() <= 1;
     }
 
     // Dijkstra's shortest-path distances from start to every vertex:

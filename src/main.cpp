@@ -190,6 +190,9 @@ int main() {
     for (const auto& c : islands.connectedComponents()) {
         std::cout << "[" << join(c) << "] ";
     }
+    std::cout << "isConnected: graph=" << graph.isConnected()
+              << " (one piece), islands=" << islands.isConnected()
+              << " (four pieces)\n";
     std::cout << "isolated:   " << join(islands.isolatedVertices())
               << " (vertex 6: added but joined to nothing)\n";
     std::cout << "sources:    " << join(islands.sourceVertices())
@@ -199,7 +202,8 @@ int main() {
               << ", sinks: " << join(graph.sinkVertices()) << "\n";
     Graph<int> emptyGraph;
     std::cout << "(empty graph: " << emptyGraph.connectedComponents().size()
-              << " components)\n";
+              << " components, isConnected=" << emptyGraph.isConnected()
+              << " — vacuously connected)\n";
     Graph<int> reversed = graph.reverse();
     std::cout << "reverse:    " << reversed.toString()
               << ", hasEdge(2,1)=" << reversed.hasEdge(2, 1)
