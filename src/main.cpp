@@ -164,7 +164,9 @@ int main() {
     std::cout << "degrees:    outDegree(1)=" << graph.outDegree(1)
               << ", inDegree(4)=" << graph.inDegree(4)
               << ", inDegree(1)=" << graph.inDegree(1)
-              << ", outDegree(99)=" << graph.outDegree(99) << "\n";
+              << ", outDegree(99)=" << graph.outDegree(99)
+              << ", degree(3)=" << graph.degree(3)
+              << " (in 1 + out 2), degree(99)=" << graph.degree(99) << "\n";
     std::cout << "inNeighbours(4)=" << join(graph.inNeighbours(4))
               << ", inNeighbours(1)='" << join(graph.inNeighbours(1))
               << "' (empty: nothing points at the root)\n";

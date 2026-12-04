@@ -31,3 +31,4 @@ Each item lands as one complete, tested change.
 - [x] Graph sourceVertices()/sinkVertices() entry and exit points — in-degree 0 / out-degree 0, complementing isolatedVertices() (polish)
 - [x] Graph setEdgeWeight() re-prices an existing edge (weighted or unweighted) without removing it — addWeightedEdge refuses duplicates, so this is the only one-call way to change a cost; rejects a missing edge or a negative weight (polish)
 - [x] Graph isConnected() weakly connected check — true when the whole graph is a single piece (direction ignored), the one-line form of connectedComponents().size() == 1; an empty graph and a lone vertex count as connected (polish)
+- [x] Graph degree() total-degree query — in-degree + out-degree in one call, complementing inDegree()/outDegree(); a self-loop contributes 2, a missing vertex is 0 (polish)

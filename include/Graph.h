@@ -36,6 +36,8 @@
 // does not).
 // sourceVertices()/sinkVertices() list the entry and exit points
 // (in-degree 0 / out-degree 0); an isolated vertex is both at once.
+// degree() is the total of the two, so a vertex's overall
+// connectedness is one call (a self-loop contributes 2).
 //
 // Weighted edges (addWeightedEdge) carry a non-negative double weight
 // for Dijkstra's algorithm. Edges added with plain addEdge count as
@@ -274,6 +276,15 @@ public:
             }
         }
         return count;
+    }
+
+    // Total degree: edges touching v in either direction — the sum
+    // of inDegree() and outDegree(), the one-call form of the pair
+    // for callers who only need how connected a vertex is. A
+    // self-loop counts once in each degree, so it contributes 2;
+    // a missing vertex has degree 0.
+    std::size_t degree(const T& v) const {
+        return inDegree(v) + outDegree(v);
     }
 
     // Transpose: a new graph with every vertex kept and every edge

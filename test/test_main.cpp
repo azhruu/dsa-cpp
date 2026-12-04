@@ -314,6 +314,10 @@ void testGraph() {
     CHECK(graph.inDegree(1) == 0);           // nothing points at the root
     CHECK(graph.outDegree(99) == 0);         // missing vertex
     CHECK(graph.inDegree(99) == 0);
+    CHECK(graph.degree(1) == 2);             // out 2, in 0
+    CHECK(graph.degree(3) == 3);             // in 1 (from 1), out 2 (to 4 and 5)
+    CHECK(graph.degree(4) == 3);             // in 2 (from 2 and 3), out 1 (to 6)
+    CHECK(graph.degree(99) == 0);            // missing vertex
     CHECK(vecEq(graph.inNeighbours(4), std::vector<int>{2, 3}));  // edges 2->4 and 3->4
     CHECK(graph.inNeighbours(1).empty());      // nothing points at the root
     CHECK(graph.inNeighbours(99).empty());     // missing vertex
@@ -363,6 +367,7 @@ void testGraph() {
     Graph<int> selfLoop;
     selfLoop.addEdge(1, 1);
     CHECK(selfLoop.isCyclic());
+    CHECK(selfLoop.degree(1) == 2);          // a self-loop counts in both degrees
 
     // connectedComponents(): weakly connected groups — edge direction
     // is ignored, so a vertex that only points at a group still
