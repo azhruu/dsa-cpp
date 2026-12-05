@@ -6,7 +6,7 @@
 // Generic doubly linked list implemented from scratch (C++17).
 // Each node points both ways, so insert/erase next to a known node and
 // reverse traversal are O(1) / O(n) without rescanning from the head.
-// Operations: push front/back, insert at index, erase value, find,
+// Operations: push front/back, front/back peek, insert at index, erase value, find,
 // reverse, forward and backward traversal.
 template <typename T>
 class DoublyLinkedList {
@@ -58,6 +58,20 @@ public:
         if (tail_) tail_->next = n; else head_ = n;
         tail_ = n;
         ++size_;
+    }
+
+    // Read either end without removing anything — the only way to
+    // inspect a list used to be toString(), which parses the whole
+    // list into text. Both are O(1) here (head_ and tail_ are kept),
+    // and both throw on an empty list, like ArrayStack::peek().
+    const T& front() const {
+        if (empty()) throw std::runtime_error("list is empty");
+        return head_->data;
+    }
+
+    const T& back() const {
+        if (empty()) throw std::runtime_error("list is empty");
+        return tail_->data;
     }
 
     // Insert before the element currently at index (index == size appends).

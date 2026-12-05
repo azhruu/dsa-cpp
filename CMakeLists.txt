@@ -29,7 +29,7 @@ add_compile_options(-Wall -Wextra)
 add_executable(demo src/main.cpp)
 target_include_directories(demo PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-# Tests: 200 assertion checks over every structure, wired into CTest
+# Tests: 353 assertion checks over every structure, wired into CTest
 # so `ctest --test-dir build` reports pass/fail like any CMake project.
 option(DSA_CPP_BUILD_TESTS "Build the assertion-based test suite" ON)
 if(DSA_CPP_BUILD_TESTS)

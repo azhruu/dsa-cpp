@@ -4,7 +4,7 @@
 #include <string>
 
 // Generic singly linked list implemented from scratch (C++17).
-// Operations: push front/back, insert at index, erase value, find, reverse.
+// Operations: push front/back, front/back peek, insert at index, erase value, find, reverse.
 template <typename T>
 class SinglyLinkedList {
     struct Node {
@@ -32,6 +32,23 @@ public:
         while (cur->next) cur = cur->next;
         cur->next = n;
         ++size_;
+    }
+
+    // Read either end without removing anything — the only way to
+    // inspect a list used to be toString(), which parses the whole
+    // list into text. front() is O(1); back() walks to the tail
+    // (a singly linked list keeps no tail pointer), so it is O(n).
+    // Both throw on an empty list, like ArrayStack::peek().
+    const T& front() const {
+        if (empty()) throw std::runtime_error("list is empty");
+        return head_->data;
+    }
+
+    const T& back() const {
+        if (empty()) throw std::runtime_error("list is empty");
+        Node* cur = head_;
+        while (cur->next) cur = cur->next;
+        return cur->data;
     }
 
     bool erase(const T& value) {

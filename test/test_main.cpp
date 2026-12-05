@@ -55,6 +55,19 @@ void testSinglyLinkedList() {
     CHECK(list.contains(20));
     CHECK(!list.contains(99));
 
+    // front()/back() read either end without removing anything.
+    CHECK(list.front() == 5);
+    CHECK(list.back() == 30);
+    CHECK(list.front() == 5);                  // peeking does not remove
+    CHECK(list.size() == 4);
+
+    bool threw = false;
+    try { SinglyLinkedList<int> empty; empty.front(); } catch (const std::runtime_error&) { threw = true; }
+    CHECK(threw);
+    threw = false;
+    try { SinglyLinkedList<int> empty; empty.back(); } catch (const std::runtime_error&) { threw = true; }
+    CHECK(threw);
+
     CHECK(list.erase(20));
     CHECK(list.toString() == "[5 -> 10 -> 30]");
     CHECK(!list.erase(99));                    // missing: no change
@@ -62,6 +75,8 @@ void testSinglyLinkedList() {
 
     list.reverse();
     CHECK(list.toString() == "[30 -> 10 -> 5]");
+    CHECK(list.front() == 30);                 // ends swap on reverse
+    CHECK(list.back() == 5);
 
     CHECK(list.erase(30));                     // erase head
     CHECK(list.erase(5));                      // erase tail
@@ -86,6 +101,19 @@ void testDoublyLinkedList() {
     CHECK(list.toStringReverse() == "[30 <-> 20 <-> 10 <-> 5]");
     CHECK(list.size() == 4);
 
+    // front()/back() read either end without removing anything.
+    CHECK(list.front() == 5);
+    CHECK(list.back() == 30);
+    CHECK(list.front() == 5);                  // peeking does not remove
+    CHECK(list.size() == 4);
+
+    bool threwEmpty = false;
+    try { DoublyLinkedList<int> empty; empty.front(); } catch (const std::runtime_error&) { threwEmpty = true; }
+    CHECK(threwEmpty);
+    threwEmpty = false;
+    try { DoublyLinkedList<int> empty; empty.back(); } catch (const std::runtime_error&) { threwEmpty = true; }
+    CHECK(threwEmpty);
+
     bool threw = false;
     try { list.insert(99, 1); } catch (const std::out_of_range&) { threw = true; }
     CHECK(threw);
@@ -104,6 +132,8 @@ void testDoublyLinkedList() {
     list.reverse();
     CHECK(list.toString() == "[40 <-> 30 <-> 10 <-> 5 <-> 1]");
     CHECK(list.toStringReverse() == "[1 <-> 5 <-> 10 <-> 30 <-> 40]");
+    CHECK(list.front() == 40);                 // ends swap on reverse
+    CHECK(list.back() == 1);
 
     list.clear();
     CHECK(list.empty());
