@@ -54,11 +54,19 @@ int main() {
     ArrayStack<int> stack;
     stack.push(1); stack.push(2); stack.push(3);
     std::cout << "pop -> " << stack.pop() << ", peek -> " << stack.peek() << "\n";
+    stack.clear();
+    std::cout << "clear():  size=" << stack.size() << ", empty=" << stack.empty() << "\n";
+    stack.push(9);                                  // the same stack is reusable
+    std::cout << "reuse:    peek -> " << stack.peek() << "\n";
 
     std::cout << "\n=== CircularQueue ===\n";
     CircularQueue<int> queue(4);
     queue.enqueue(7); queue.enqueue(8); queue.enqueue(9);
     std::cout << "dequeue -> " << queue.dequeue() << ", peek -> " << queue.peek() << "\n";
+    queue.clear();
+    std::cout << "clear():  size=" << queue.size() << ", empty=" << queue.empty() << "\n";
+    queue.enqueue(42);                              // the same queue is reusable
+    std::cout << "reuse:    dequeue -> " << queue.dequeue() << "\n";
 
     std::cout << "\n=== BinarySearchTree ===\n";
     BinarySearchTree<int> bst;

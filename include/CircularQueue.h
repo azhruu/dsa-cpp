@@ -31,6 +31,12 @@ public:
         return buf_[head_];
     }
 
+    // Empty the queue so it can be reused: the head goes back to the
+    // start of the buffer, so a wrapped queue reads in order again
+    // after clearing. Capacity is kept, like the other structures'
+    // clear() (HashTable, Graph, both lists).
+    void clear() { head_ = 0; size_ = 0; }
+
     std::size_t size() const { return size_; }
     bool empty() const { return size_ == 0; }
 

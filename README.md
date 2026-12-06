@@ -12,8 +12,8 @@
 |---|---|
 | Lists | Singly Linked List (push/erase/find/reverse, destructor-cleaned) |
 | Lists | Doubly Linked List (bidirectional, insert at index, forward/backward traversal) |
-| Stacks | Array Stack (LIFO, exception on underflow) |
-| Queues | Circular Queue (growable ring buffer) |
+| Stacks | Array Stack (LIFO, exception on underflow, clear() to empty and reuse) |
+| Queues | Circular Queue (growable ring buffer, clear() to empty and reuse) |
 | Trees | Binary Search Tree (insert/search/erase, inorder/preorder/postorder) |
 | Trees | AVL Tree (self-balancing via rotations, stays O(log n) on sorted input) |
 | Heaps | Max/Min Heap (array-backed, push/pop in O(log n), O(n) heapify) + heap sort |
@@ -43,7 +43,7 @@ Requires any C++17 compiler (g++ / clang++) and CMake 3.16+ for the CMake path.
 ./test.sh         # compiles test/test_main.cpp and runs it
 ```
 
-`test/test_main.cpp` is an assertion-based test main for every structure — 353 checks covering list/stack/queue operations (including front()/back() end reads on both linked lists with empty-list exceptions, empty-pop exceptions and queue growth), BST/AVL traversals and balance, heap ordering and heap sort, hash-table collisions and rehashing, and graph BFS/DFS, bfsDistances() hop counts, in/out-degree and degree() total-degree queries (including a self-loop counting 2), inNeighbours() predecessors, edge listing, reverse() transpose (including weight preservation), connectedComponents() weakly connected groups, isConnected() single-piece check (including the empty graph and an isolated vertex), isUndirected() symmetry query, undirected edge removal and vertex removal, setEdgeWeight() re-pricing (including rejection of a missing edge and of a negative weight, and pricing an unweighted edge) plus Dijkstra distances and path reconstruction. Any failure prints the section and line and exits non-zero. `src/main.cpp` remains the printed demo; the tests are the verification.
+`test/test_main.cpp` is an assertion-based test main for every structure — 372 checks covering list/stack/queue operations (including front()/back() end reads on both linked lists with empty-list exceptions, clear() to empty and reuse on the stack and the queue including after the queue head has wrapped, empty-pop exceptions and queue growth), BST/AVL traversals and balance, heap ordering and heap sort, hash-table collisions and rehashing, and graph BFS/DFS, bfsDistances() hop counts, in/out-degree and degree() total-degree queries (including a self-loop counting 2), inNeighbours() predecessors, edge listing, reverse() transpose (including weight preservation), connectedComponents() weakly connected groups, isConnected() single-piece check (including the empty graph and an isolated vertex), isUndirected() symmetry query, undirected edge removal and vertex removal, setEdgeWeight() re-pricing (including rejection of a missing edge and of a negative weight, and pricing an unweighted edge) plus Dijkstra distances and path reconstruction. Any failure prints the section and line and exits non-zero. `src/main.cpp` remains the printed demo; the tests are the verification.
 
 ## Coming next
 

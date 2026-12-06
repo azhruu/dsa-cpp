@@ -23,6 +23,10 @@ public:
         return data_.back();
     }
 
+    // Empty the stack so it can be reused; capacity is kept, like
+    // the other structures' clear() (HashTable, Graph, both lists).
+    void clear() { data_.clear(); }
+
     std::size_t size() const { return data_.size(); }
     bool empty() const { return data_.empty(); }
 };

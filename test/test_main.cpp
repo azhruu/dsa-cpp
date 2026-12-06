@@ -161,6 +161,16 @@ void testArrayStack() {
     threw = false;
     try { stack.peek(); } catch (const std::runtime_error&) { threw = true; }
     CHECK(threw);
+
+    // clear() empties the stack and it can be reused afterwards.
+    stack.push(4); stack.push(5);
+    stack.clear();
+    CHECK(stack.empty());
+    CHECK(stack.size() == 0);
+    stack.push(9);
+    CHECK(stack.peek() == 9);
+    CHECK(stack.pop() == 9);
+    CHECK(stack.empty());
 }
 
 void testCircularQueue() {
@@ -186,6 +196,24 @@ void testCircularQueue() {
     threw = false;
     try { big.peek(); } catch (const std::runtime_error&) { threw = true; }
     CHECK(threw);
+
+    // clear() empties the queue and it can be reused afterwards,
+    // including after the head has wrapped around the buffer.
+    queue.clear();
+    CHECK(queue.empty());
+    CHECK(queue.size() == 0);
+    queue.enqueue(42);
+    CHECK(queue.peek() == 42);
+    CHECK(queue.dequeue() == 42);
+    CHECK(queue.empty());
+    for (int i = 1; i <= 10; ++i) big.enqueue(i);
+    for (int i = 1; i <= 5; ++i) CHECK(big.dequeue() == i);  // head wrapped
+    big.clear();
+    CHECK(big.empty());
+    big.enqueue(99); big.enqueue(100);
+    CHECK(big.dequeue() == 99);
+    CHECK(big.dequeue() == 100);
+    CHECK(big.empty());
 }
 
 // ---------------------------------------------------------------- trees
