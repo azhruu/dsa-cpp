@@ -1,13 +1,15 @@
 #pragma once
 #include <cstddef>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
 // Self-balancing binary search tree (AVL) implemented from scratch (C++17).
 // Insertions and deletions rebalance with single/double rotations, so the
 // height stays O(log n) even for sorted input. Operations: insert, search,
-// erase, inorder / preorder / postorder traversals, height, size, and a
-// balance check. Duplicates are ignored: insert returns false if present.
+// erase, inorder / preorder / postorder traversals, height, size, min /
+// max, and a balance check. Duplicates are ignored: insert returns false
+// if present.
 template <typename T>
 class AVLTree {
     struct Node {
@@ -166,6 +168,22 @@ public:
 
     // True when every node satisfies the AVL invariant.
     bool isBalanced() const { return balanced(root_); }
+
+    // Smallest / largest stored value: the leftmost / rightmost node,
+    // found by walking one spine in O(log n) instead of building a
+    // whole inorder traversal just to read its ends. Both throw on an
+    // empty tree, like the lists' front() / back().
+    const T& min() const {
+        if (!root_) throw std::runtime_error("tree is empty");
+        return minNode(root_)->data;
+    }
+
+    const T& max() const {
+        if (!root_) throw std::runtime_error("tree is empty");
+        Node* cur = root_;
+        while (cur->right) cur = cur->right;
+        return cur->data;
+    }
 
     std::vector<T> inorder() const { std::vector<T> out; inorder(root_, out); return out; }
     std::vector<T> preorder() const { std::vector<T> out; preorder(root_, out); return out; }

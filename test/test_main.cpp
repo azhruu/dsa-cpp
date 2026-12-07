@@ -233,17 +233,28 @@ void testBinarySearchTree() {
     CHECK(vecEq(bst.postorder(), std::vector<int>{20, 40, 30, 60, 80, 70, 50}));
     CHECK(bst.toString() == "[20, 30, 40, 50, 60, 70, 80]");
 
+    // min()/max() read the ends without a full traversal.
+    CHECK(bst.min() == 20);
+    CHECK(bst.max() == 80);
+
     CHECK(bst.erase(20));                      // leaf
     CHECK(bst.erase(30));                      // one child (40)
     CHECK(bst.erase(50));                      // two children (root)
     CHECK(!bst.erase(99));
     CHECK(vecEq(bst.inorder(), std::vector<int>{40, 60, 70, 80}));
     CHECK(bst.size() == 4);
+    CHECK(bst.min() == 40);                    // ends move after erases
+    CHECK(bst.max() == 80);
 
     bst.clear();
     CHECK(bst.empty());
     CHECK(bst.height() == -1);
     CHECK(bst.inorder().empty());
+    bool threwMin = false, threwMax = false;
+    try { bst.min(); } catch (const std::runtime_error&) { threwMin = true; }
+    try { bst.max(); } catch (const std::runtime_error&) { threwMax = true; }
+    CHECK(threwMin);
+    CHECK(threwMax);
 }
 
 void testAVLTree() {
@@ -258,6 +269,9 @@ void testAVLTree() {
     CHECK(vecEq(avl.inorder(), std::vector<int>{1, 2, 3, 4, 5, 6, 7}));
     CHECK(avl.contains(4));
     CHECK(!avl.contains(9));
+    // min()/max() read the ends without a full traversal.
+    CHECK(avl.min() == 1);
+    CHECK(avl.max() == 7);
 
     avl.erase(4);                              // root, two children
     CHECK(avl.isBalanced());
@@ -268,6 +282,8 @@ void testAVLTree() {
     CHECK(avl.height() <= 2);
     CHECK(avl.size() == 4);
     CHECK(!avl.erase(99));
+    CHECK(avl.min() == 2);                     // ends move after erases
+    CHECK(avl.max() == 6);
 
     // A bigger sorted run still stays logarithmic.
     AVLTree<int> big;
@@ -275,6 +291,15 @@ void testAVLTree() {
     CHECK(big.isBalanced());
     CHECK(big.height() <= 9);                  // log2(100) ~ 7, plus margin
     CHECK(big.size() == 100);
+    CHECK(big.min() == 1);
+    CHECK(big.max() == 100);
+
+    AVLTree<int> emptyAvl;
+    bool threwMin = false, threwMax = false;
+    try { emptyAvl.min(); } catch (const std::runtime_error&) { threwMin = true; }
+    try { emptyAvl.max(); } catch (const std::runtime_error&) { threwMax = true; }
+    CHECK(threwMin);
+    CHECK(threwMax);
 }
 
 // ---------------------------------------------------------------- heaps

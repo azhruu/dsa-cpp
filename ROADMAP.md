@@ -34,3 +34,4 @@ Each item lands as one complete, tested change.
 - [x] Graph degree() total-degree query — in-degree + out-degree in one call, complementing inDegree()/outDegree(); a self-loop contributes 2, a missing vertex is 0 (polish)
 - [x] SinglyLinkedList and DoublyLinkedList front()/back() — read either end without removing anything (front O(1) in both, back O(1) in the doubly linked list, O(n) walk in the singly linked list); the only way to inspect a list used to be parsing toString(), and both throw on an empty list like ArrayStack::peek() (polish)
 - [x] ArrayStack and CircularQueue clear() to empty and reuse, matching the clear() HashTable, Graph and both lists already had (polish)
+- [x] BinarySearchTree and AVLTree min()/max() — smallest/largest value by walking one spine (O(height), O(log n) in the AVL) instead of building a whole inorder traversal to read its ends; both throw on an empty tree like the lists' front()/back() (polish)

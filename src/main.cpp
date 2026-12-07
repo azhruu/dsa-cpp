@@ -76,7 +76,8 @@ int main() {
     std::cout << "postorder:  " << join(bst.postorder()) << "\n";
     std::cout << "contains(40)=" << bst.contains(40) << ", contains(99)=" << bst.contains(99)
               << ", size=" << bst.size() << ", height=" << bst.height() << "\n";
-    std::cout << "insert dup 30 -> " << bst.insert(30) << "\n";
+    std::cout << "insert dup 30 -> " << bst.insert(30)
+              << ", min=" << bst.min() << ", max=" << bst.max() << "\n";
     bst.erase(20);                                     // leaf
     std::cout << "erase leaf 20:      " << bst.toString() << "\n";
     bst.erase(30);                                     // one child left (40)
@@ -95,7 +96,8 @@ int main() {
     std::cout << "height=" << avl.height() << ", size=" << avl.size()
               << ", balanced=" << avl.isBalanced() << "\n";
     std::cout << "contains(4)=" << avl.contains(4) << ", contains(9)=" << avl.contains(9)
-              << ", insert dup 3 -> " << avl.insert(3) << "\n";
+              << ", insert dup 3 -> " << avl.insert(3)
+              << ", min=" << avl.min() << ", max=" << avl.max() << "\n";
     avl.erase(4);                                      // root, two children
     std::cout << "erase root 4: " << avl.toString() << ", height=" << avl.height()
               << ", balanced=" << avl.isBalanced() << "\n";

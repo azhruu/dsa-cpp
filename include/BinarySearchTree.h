@@ -1,11 +1,12 @@
 #pragma once
 #include <cstddef>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
 // Binary search tree implemented from scratch (C++17).
 // Operations: insert, search, erase (leaf / one child / two children),
-// inorder / preorder / postorder traversals, height, size.
+// inorder / preorder / postorder traversals, height, size, min / max.
 // Duplicates are ignored: insert returns false if the value exists.
 template <typename T>
 class BinarySearchTree {
@@ -115,6 +116,22 @@ public:
 
     // Height in edges: -1 for an empty tree, 0 for a single node.
     int height() const { return height(root_); }
+
+    // Smallest / largest stored value: the leftmost / rightmost node,
+    // found by walking one spine in O(height) instead of building a
+    // whole inorder traversal just to read its ends. Both throw on an
+    // empty tree, like the lists' front() / back().
+    const T& min() const {
+        if (!root_) throw std::runtime_error("tree is empty");
+        return minNode(root_)->data;
+    }
+
+    const T& max() const {
+        if (!root_) throw std::runtime_error("tree is empty");
+        Node* cur = root_;
+        while (cur->right) cur = cur->right;
+        return cur->data;
+    }
 
     std::vector<T> inorder() const { std::vector<T> out; inorder(root_, out); return out; }
     std::vector<T> preorder() const { std::vector<T> out; preorder(root_, out); return out; }
