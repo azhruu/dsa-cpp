@@ -74,6 +74,7 @@ int main() {
     std::cout << "inorder:    " << join(bst.inorder()) << "\n";
     std::cout << "preorder:   " << join(bst.preorder()) << "\n";
     std::cout << "postorder:  " << join(bst.postorder()) << "\n";
+    std::cout << "levelorder: " << join(bst.levelOrder()) << "\n";
     std::cout << "contains(40)=" << bst.contains(40) << ", contains(99)=" << bst.contains(99)
               << ", size=" << bst.size() << ", height=" << bst.height() << "\n";
     std::cout << "insert dup 30 -> " << bst.insert(30)
@@ -93,6 +94,7 @@ int main() {
     for (int v : {1, 2, 3, 4, 5, 6, 7}) avl.insert(v);
     std::cout << "inorder:    " << join(avl.inorder()) << "\n";
     std::cout << "preorder:   " << join(avl.preorder()) << "\n";
+    std::cout << "levelorder: " << join(avl.levelOrder()) << "\n";
     std::cout << "height=" << avl.height() << ", size=" << avl.size()
               << ", balanced=" << avl.isBalanced() << "\n";
     std::cout << "contains(4)=" << avl.contains(4) << ", contains(9)=" << avl.contains(9)

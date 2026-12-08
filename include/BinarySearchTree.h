@@ -6,7 +6,8 @@
 
 // Binary search tree implemented from scratch (C++17).
 // Operations: insert, search, erase (leaf / one child / two children),
-// inorder / preorder / postorder traversals, height, size, min / max.
+// inorder / preorder / postorder / level-order traversals, height,
+// size, min / max.
 // Duplicates are ignored: insert returns false if the value exists.
 template <typename T>
 class BinarySearchTree {
@@ -136,6 +137,24 @@ public:
     std::vector<T> inorder() const { std::vector<T> out; inorder(root_, out); return out; }
     std::vector<T> preorder() const { std::vector<T> out; preorder(root_, out); return out; }
     std::vector<T> postorder() const { std::vector<T> out; postorder(root_, out); return out; }
+
+    // Breadth-first (level-order) traversal: root first, then each
+    // level left to right -- the order that shows the tree's shape,
+    // which none of the depth-first traversals above reveals. A
+    // vector with a head index acts as the queue, so no STL queue
+    // does the work; empty tree gives an empty vector.
+    std::vector<T> levelOrder() const {
+        std::vector<T> out;
+        if (!root_) return out;
+        std::vector<Node*> queue{root_};
+        for (std::size_t head = 0; head < queue.size(); ++head) {
+            Node* node = queue[head];
+            out.push_back(node->data);
+            if (node->left) queue.push_back(node->left);
+            if (node->right) queue.push_back(node->right);
+        }
+        return out;
+    }
 
     std::string toString() const {
         std::string out = "[";

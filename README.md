@@ -14,8 +14,8 @@
 | Lists | Doubly Linked List (bidirectional, insert at index, forward/backward traversal) |
 | Stacks | Array Stack (LIFO, exception on underflow, clear() to empty and reuse) |
 | Queues | Circular Queue (growable ring buffer, clear() to empty and reuse) |
-| Trees | Binary Search Tree (insert/search/erase, inorder/preorder/postorder, min()/max() end reads) |
-| Trees | AVL Tree (self-balancing via rotations, stays O(log n) on sorted input, min()/max() end reads) |
+| Trees | Binary Search Tree (insert/search/erase, inorder/preorder/postorder/level-order traversals, min()/max() end reads) |
+| Trees | AVL Tree (self-balancing via rotations, stays O(log n) on sorted input, level-order traversal, min()/max() end reads) |
 | Heaps | Max/Min Heap (array-backed, push/pop in O(log n), O(n) heapify) + heap sort |
 | Hash Tables | Hash Table (separate chaining, rehash at load factor 0.75) |
 | Graphs | Graph (adjacency list, BFS/DFS, bfsDistances() hop-count query, directed + undirected edges, Dijkstra shortest path + path reconstruction, shortestPathLength() distance-only query, setEdgeWeight() re-prices an existing edge without removing it, hasPath() reachability query, topologicalSort() dependency order, isCyclic() cycle check, isUndirected() symmetry query, reverse() transpose with weights preserved, connectedComponents() weakly connected groups, isConnected() single-piece check, vertex/edge removal, removeUndirectedEdge() drops both directions of an undirected edge, in/out-degree queries, degree() total-degree query, inNeighbours() predecessors query, isolatedVertices() listing vertices with no edges in or out, sourceVertices()/sinkVertices() entry and exit points, edges() listing every directed edge, clear() to empty and reuse) |
@@ -32,7 +32,7 @@ Or with CMake (same compiler flags, out-of-source build):
 cmake -S . -B build
 cmake --build build
 ./build/demo          # printed demo of every structure
-ctest --test-dir build   # the 386-check test suite
+ctest --test-dir build   # the 391-check test suite
 ```
 
 Requires any C++17 compiler (g++ / clang++) and CMake 3.16+ for the CMake path.
@@ -43,7 +43,7 @@ Requires any C++17 compiler (g++ / clang++) and CMake 3.16+ for the CMake path.
 ./test.sh         # compiles test/test_main.cpp and runs it
 ```
 
-`test/test_main.cpp` is an assertion-based test main for every structure — 386 checks covering list/stack/queue operations (including front()/back() end reads on both linked lists with empty-list exceptions, clear() to empty and reuse on the stack and the queue including after the queue head has wrapped, empty-pop exceptions and queue growth), BST/AVL traversals, balance and min()/max() end reads (including after erases and empty-tree exceptions), heap ordering and heap sort, hash-table collisions and rehashing, and graph BFS/DFS, bfsDistances() hop counts, in/out-degree and degree() total-degree queries (including a self-loop counting 2), inNeighbours() predecessors, edge listing, reverse() transpose (including weight preservation), connectedComponents() weakly connected groups, isConnected() single-piece check (including the empty graph and an isolated vertex), isUndirected() symmetry query, undirected edge removal and vertex removal, setEdgeWeight() re-pricing (including rejection of a missing edge and of a negative weight, and pricing an unweighted edge) plus Dijkstra distances and path reconstruction. Any failure prints the section and line and exits non-zero. `src/main.cpp` remains the printed demo; the tests are the verification.
+`test/test_main.cpp` is an assertion-based test main for every structure — 391 checks covering list/stack/queue operations (including front()/back() end reads on both linked lists with empty-list exceptions, clear() to empty and reuse on the stack and the queue including after the queue head has wrapped, empty-pop exceptions and queue growth), BST/AVL traversals (including level-order breadth-first order, a degenerate BST chain, and empty-tree level order), balance and min()/max() end reads (including after erases and empty-tree exceptions), heap ordering and heap sort, hash-table collisions and rehashing, and graph BFS/DFS, bfsDistances() hop counts, in/out-degree and degree() total-degree queries (including a self-loop counting 2), inNeighbours() predecessors, edge listing, reverse() transpose (including weight preservation), connectedComponents() weakly connected groups, isConnected() single-piece check (including the empty graph and an isolated vertex), isUndirected() symmetry query, undirected edge removal and vertex removal, setEdgeWeight() re-pricing (including rejection of a missing edge and of a negative weight, and pricing an unweighted edge) plus Dijkstra distances and path reconstruction. Any failure prints the section and line and exits non-zero. `src/main.cpp` remains the printed demo; the tests are the verification.
 
 ## Coming next
 

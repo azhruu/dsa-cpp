@@ -231,6 +231,8 @@ void testBinarySearchTree() {
     CHECK(vecEq(bst.inorder(), std::vector<int>{20, 30, 40, 50, 60, 70, 80}));
     CHECK(vecEq(bst.preorder(), std::vector<int>{50, 30, 20, 40, 70, 60, 80}));
     CHECK(vecEq(bst.postorder(), std::vector<int>{20, 40, 30, 60, 80, 70, 50}));
+    // Level order is breadth-first: root, then each level left to right.
+    CHECK(vecEq(bst.levelOrder(), std::vector<int>{50, 30, 70, 20, 40, 60, 80}));
     CHECK(bst.toString() == "[20, 30, 40, 50, 60, 70, 80]");
 
     // min()/max() read the ends without a full traversal.
@@ -250,11 +252,16 @@ void testBinarySearchTree() {
     CHECK(bst.empty());
     CHECK(bst.height() == -1);
     CHECK(bst.inorder().empty());
+    CHECK(bst.levelOrder().empty());
     bool threwMin = false, threwMax = false;
     try { bst.min(); } catch (const std::runtime_error&) { threwMin = true; }
     try { bst.max(); } catch (const std::runtime_error&) { threwMax = true; }
     CHECK(threwMin);
     CHECK(threwMax);
+
+    BinarySearchTree<int> chain;               // sorted input: a chain
+    for (int v : {10, 20, 30}) chain.insert(v);
+    CHECK(vecEq(chain.levelOrder(), std::vector<int>{10, 20, 30}));
 }
 
 void testAVLTree() {
@@ -267,6 +274,8 @@ void testAVLTree() {
     CHECK(avl.isBalanced());
     CHECK(avl.height() <= 2);
     CHECK(vecEq(avl.inorder(), std::vector<int>{1, 2, 3, 4, 5, 6, 7}));
+    // Balanced shape, so level order reads root 4, then 2/6, then leaves.
+    CHECK(vecEq(avl.levelOrder(), std::vector<int>{4, 2, 6, 1, 3, 5, 7}));
     CHECK(avl.contains(4));
     CHECK(!avl.contains(9));
     // min()/max() read the ends without a full traversal.
@@ -295,6 +304,7 @@ void testAVLTree() {
     CHECK(big.max() == 100);
 
     AVLTree<int> emptyAvl;
+    CHECK(emptyAvl.levelOrder().empty());
     bool threwMin = false, threwMax = false;
     try { emptyAvl.min(); } catch (const std::runtime_error&) { threwMin = true; }
     try { emptyAvl.max(); } catch (const std::runtime_error&) { threwMax = true; }
