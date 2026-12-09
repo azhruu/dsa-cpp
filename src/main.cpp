@@ -126,6 +126,12 @@ int main() {
     try { minHeap.pop(); } catch (const std::exception& e) {
         std::cout << "pop on empty heap throws: " << e.what() << "\n";
     }
+    MaxHeap<int> cancellable;
+    for (int v : {15, 10, 20, 8, 25, 5}) cancellable.push(v);
+    std::cout << "remove(10) -> " << cancellable.remove(10)
+              << ", heap: " << cancellable.toString()
+              << ", isHeap=" << cancellable.isHeap()
+              << ", remove(99) missing -> " << cancellable.remove(99) << "\n";
 
     std::cout << "\n=== HeapSort ===\n";
     std::cout << "sorted:     " << join(Heap<int>::heapSort({9, 3, 7, 1, 8, 2, 6, 4, 5})) << "\n";

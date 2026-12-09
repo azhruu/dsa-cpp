@@ -11,9 +11,11 @@
 // parent of index i sits at (i - 1) / 2, its children at 2i + 1 and 2i + 2.
 // The Compare functor decides which element has priority: std::less<T>
 // makes a max-heap (largest on top), std::greater<T> a min-heap.
-// Operations: push, pop (removes and returns the top), top, size, empty,
+// Operations: push, pop (removes and returns the top), remove (one
+// occurrence of an arbitrary value), top, size, empty,
 // heapify-from-vector construction, an isHeap check, and heapSort.
-// push/pop run in O(log n); building from a vector runs in O(n).
+// push/pop run in O(log n), remove in O(n) to find the value plus
+// O(log n) to restore the heap; building from a vector runs in O(n).
 template <typename T, typename Compare = std::less<T>>
 class Heap {
     std::vector<T> data_;
@@ -81,6 +83,28 @@ public:
     const T& top() const {
         if (empty()) throw std::runtime_error("heap is empty");
         return data_.front();
+    }
+
+    // Removes one occurrence of value, wherever it sits, and returns
+    // true; false when the value is not in the heap. pop() only ever
+    // takes the top, so cancelling a queued element that is not next
+    // (a withdrawn job in a priority queue) had no way in. The last
+    // element fills the gap, then sifts up or down as needed -- only
+    // one direction can actually move it, since the rest of the heap
+    // was already valid. Finding the value is a linear scan: heap
+    // order gives no search shortcut the way a BST does.
+    bool remove(const T& value) {
+        for (std::size_t i = 0; i < data_.size(); ++i) {
+            if (!(data_[i] == value)) continue;
+            data_[i] = data_.back();
+            data_.pop_back();
+            if (i < data_.size()) {   // gap was not the last element
+                siftUp(i);
+                siftDown(i);
+            }
+            return true;
+        }
+        return false;
     }
 
     void clear() { data_.clear(); }

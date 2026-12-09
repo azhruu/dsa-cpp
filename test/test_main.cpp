@@ -339,6 +339,30 @@ void testHeap() {
     try { minHeap.top(); } catch (const std::runtime_error&) { threw = true; }
     CHECK(threw);
 
+    // remove(value): one occurrence from anywhere, heap stays valid.
+    MaxHeap<int> cancellable;
+    for (int v : {15, 10, 20, 8, 25, 5}) cancellable.push(v);
+    CHECK(cancellable.remove(10));              // middle of the heap
+    CHECK(cancellable.isHeap());
+    CHECK(cancellable.size() == 5);
+    CHECK(!cancellable.remove(10));             // already gone
+    CHECK(!cancellable.remove(99));             // never there
+    CHECK(cancellable.remove(25));              // the root
+    CHECK(cancellable.top() == 20);
+    CHECK(cancellable.isHeap());
+    MinHeap<int> dups(std::vector<int>{4, 2, 4, 1, 2});
+    CHECK(dups.remove(4));                      // one occurrence only
+    CHECK(dups.size() == 4);
+    CHECK(dups.isHeap());
+    std::vector<int> rest;
+    while (!dups.empty()) rest.push_back(dups.pop());
+    CHECK(vecEq(rest, std::vector<int>{1, 2, 2, 4}));  // other 4 survives
+    MaxHeap<int> single;
+    single.push(7);
+    CHECK(single.remove(7));                    // the only element
+    CHECK(single.empty());
+    CHECK(!single.remove(7));                   // empty: false, no throw
+
     CHECK(vecEq(Heap<int>::heapSort({9, 3, 7, 1, 8, 2, 6, 4, 5}),
                 std::vector<int>{1, 2, 3, 4, 5, 6, 7, 8, 9}));
     CHECK(Heap<int>::heapSort({}).empty());
