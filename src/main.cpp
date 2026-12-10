@@ -158,6 +158,12 @@ int main() {
               << ", contains(carol)=" << scores.contains("carol")
               << ", size=" << scores.size() << "\n";
     std::cout << "after erase: " << scores.toString() << "\n";
+    std::cout << "entries:    ";
+    for (const auto& entry : scores.entries()) {
+        std::cout << entry.first << "=" << entry.second << " ";
+    }
+    std::cout << "(" << scores.keys().size() << " keys, "
+              << scores.values().size() << " values)\n";
     HashTable<int, std::string> byId;
     byId.insert(7, "seven"); byId.insert(42, "forty-two");
     std::string s;

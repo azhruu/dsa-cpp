@@ -4,6 +4,7 @@
 // assertions and fails loudly: any CHECK that fails is reported with the
 // section and line, and the process exits non-zero. Run it with ./test.sh
 // (g++ -std=c++17, no dependencies).
+#include <algorithm>
 #include <iostream>
 #include <limits>
 #include <string>
@@ -399,6 +400,26 @@ void testHashTable() {
     CHECK(scores.size() == 4);
     CHECK(scores.get("erin", v) && v == 50);   // survivors intact after erase
 
+    // entries()/keys()/values() enumerate the table in bucket order,
+    // so the checks sort copies before comparing sequences.
+    auto entries = scores.entries();
+    CHECK(entries.size() == 4);
+    int total = 0;
+    bool entriesMatch = true;
+    for (const auto& entry : entries) {
+        total += entry.second;
+        int stored = 0;
+        if (!scores.get(entry.first, stored) || stored != entry.second) entriesMatch = false;
+    }
+    CHECK(total == 209);                       // 99 + 20 + 40 + 50
+    CHECK(entriesMatch);
+    auto keys = scores.keys();
+    std::sort(keys.begin(), keys.end());
+    CHECK(vecEq(keys, std::vector<std::string>{"alice", "bob", "dave", "erin"}));
+    auto values = scores.values();
+    std::sort(values.begin(), values.end());
+    CHECK(vecEq(values, std::vector<int>{20, 40, 50, 99}));
+
     HashTable<int, std::string> byId;
     CHECK(byId.insert(7, "seven"));
     CHECK(byId.insert(42, "forty-two"));
@@ -407,6 +428,9 @@ void testHashTable() {
     byId.clear();
     CHECK(byId.empty());
     CHECK(byId.size() == 0);
+    CHECK(byId.entries().empty());
+    CHECK(byId.keys().empty());
+    CHECK(byId.values().empty());
 }
 
 // ---------------------------------------------------------------- graph

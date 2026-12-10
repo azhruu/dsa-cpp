@@ -3,6 +3,7 @@
 #include <functional>
 #include <sstream>
 #include <string>
+#include <utility>
 #include <vector>
 
 // Generic hash table with separate chaining, implemented from scratch
@@ -11,6 +12,8 @@
 // when the load factor passes 0.75, keeping lookups near O(1).
 // insert: true for a new key, false when an existing key's value is
 // updated. get: true + value out-param on a hit, false on a miss.
+// entries()/keys()/values() enumerate the whole table (bucket order,
+// so callers must not rely on the sequence).
 template <typename K, typename V, typename Hash = std::hash<K>>
 class HashTable {
     struct Node {
@@ -98,6 +101,42 @@ public:
         }
         for (Node*& head : buckets_) head = nullptr;
         size_ = 0;
+    }
+
+    // Every (key, value) pair in the table. Until now the only way to
+    // see what a table held was parsing toString(); get()/contains()
+    // answer for one known key at a time, so copying, filtering or
+    // totalling a table was impossible. Order is bucket order --
+    // unspecified, and it changes across a rehash.
+    std::vector<std::pair<K, V>> entries() const {
+        std::vector<std::pair<K, V>> out;
+        out.reserve(size_);
+        for (const Node* head : buckets_) {
+            for (const Node* cur = head; cur; cur = cur->next) {
+                out.emplace_back(cur->key, cur->value);
+            }
+        }
+        return out;
+    }
+
+    // Just the keys / just the values, same unspecified bucket order,
+    // for callers that need one side only (a key listing, a sum).
+    std::vector<K> keys() const {
+        std::vector<K> out;
+        out.reserve(size_);
+        for (const Node* head : buckets_) {
+            for (const Node* cur = head; cur; cur = cur->next) out.push_back(cur->key);
+        }
+        return out;
+    }
+
+    std::vector<V> values() const {
+        std::vector<V> out;
+        out.reserve(size_);
+        for (const Node* head : buckets_) {
+            for (const Node* cur = head; cur; cur = cur->next) out.push_back(cur->value);
+        }
+        return out;
     }
 
     std::size_t size() const { return size_; }
