@@ -10,7 +10,12 @@ class CircularQueue {
     std::size_t head_ = 0, size_ = 0;
 
 public:
-    explicit CircularQueue(std::size_t capacity = 8) : buf_(capacity) {}
+    // A capacity of 0 falls back to the default 8, like HashTable's
+    // bucket count: an empty buffer made enqueue() grow to size 0
+    // and then take an index modulo 0, crashing the process with a
+    // division by zero on the very first element.
+    explicit CircularQueue(std::size_t capacity = 8)
+        : buf_(capacity ? capacity : 8) {}
 
     void enqueue(const T& value) {
         if (size_ == buf_.size()) grow();

@@ -213,6 +213,16 @@ void testCircularQueue() {
     CHECK(big.empty());
     big.enqueue(99); big.enqueue(100);
     CHECK(big.dequeue() == 99);
+
+    // Capacity 0 falls back to the default instead of crashing on
+    // the first enqueue (index modulo an empty buffer).
+    CircularQueue<int> zeroCap(0);
+    CHECK(zeroCap.empty());
+    for (int i = 1; i <= 12; ++i) zeroCap.enqueue(i);   // past the fallback 8
+    CHECK(zeroCap.size() == 12);
+    CHECK(zeroCap.peek() == 1);
+    for (int i = 1; i <= 12; ++i) CHECK(zeroCap.dequeue() == i);
+    CHECK(zeroCap.empty());
     CHECK(big.dequeue() == 100);
     CHECK(big.empty());
 }

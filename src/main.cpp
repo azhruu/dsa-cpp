@@ -67,6 +67,9 @@ int main() {
     std::cout << "clear():  size=" << queue.size() << ", empty=" << queue.empty() << "\n";
     queue.enqueue(42);                              // the same queue is reusable
     std::cout << "reuse:    dequeue -> " << queue.dequeue() << "\n";
+    CircularQueue<int> zeroCap(0);                  // 0 falls back to capacity 8
+    zeroCap.enqueue(5);
+    std::cout << "zero capacity: dequeue -> " << zeroCap.dequeue() << "\n";
 
     std::cout << "\n=== BinarySearchTree ===\n";
     BinarySearchTree<int> bst;
