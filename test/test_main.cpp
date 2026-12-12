@@ -374,6 +374,20 @@ void testHeap() {
     CHECK(single.empty());
     CHECK(!single.remove(7));                   // empty: false, no throw
 
+    // contains(value): read-only membership, heap untouched.
+    MaxHeap<int> searchable;
+    for (int v : {15, 10, 20, 8, 25, 5}) searchable.push(v);
+    CHECK(searchable.contains(25));             // the root
+    CHECK(searchable.contains(5));              // a leaf
+    CHECK(!searchable.contains(99));            // never there
+    CHECK(searchable.size() == 6);              // nothing was removed
+    MinHeap<int> dupSearch(std::vector<int>{4, 2, 4, 1, 2});
+    CHECK(dupSearch.remove(4));                 // one of the two 4s
+    CHECK(dupSearch.contains(4));               // the other survives
+    CHECK(dupSearch.remove(4));
+    CHECK(!dupSearch.contains(4));              // both gone now
+    CHECK(!single.contains(7));                 // empty: false, no throw
+
     CHECK(vecEq(Heap<int>::heapSort({9, 3, 7, 1, 8, 2, 6, 4, 5}),
                 std::vector<int>{1, 2, 3, 4, 5, 6, 7, 8, 9}));
     CHECK(Heap<int>::heapSort({}).empty());

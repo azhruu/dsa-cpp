@@ -131,6 +131,8 @@ int main() {
     }
     MaxHeap<int> cancellable;
     for (int v : {15, 10, 20, 8, 25, 5}) cancellable.push(v);
+    std::cout << "contains(10) -> " << cancellable.contains(10)
+              << ", contains(99) -> " << cancellable.contains(99) << "\n";
     std::cout << "remove(10) -> " << cancellable.remove(10)
               << ", heap: " << cancellable.toString()
               << ", isHeap=" << cancellable.isHeap()

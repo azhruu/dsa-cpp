@@ -12,10 +12,11 @@
 // The Compare functor decides which element has priority: std::less<T>
 // makes a max-heap (largest on top), std::greater<T> a min-heap.
 // Operations: push, pop (removes and returns the top), remove (one
-// occurrence of an arbitrary value), top, size, empty,
+// occurrence of an arbitrary value), contains, top, size, empty,
 // heapify-from-vector construction, an isHeap check, and heapSort.
-// push/pop run in O(log n), remove in O(n) to find the value plus
-// O(log n) to restore the heap; building from a vector runs in O(n).
+// push/pop run in O(log n), remove/contains in O(n) to find the
+// value (remove then O(log n) to restore the heap); building from a
+// vector runs in O(n).
 template <typename T, typename Compare = std::less<T>>
 class Heap {
     std::vector<T> data_;
@@ -105,6 +106,16 @@ public:
             return true;
         }
         return false;
+    }
+
+    // True when value is in the heap. remove() could already answer
+    // this, but only by taking the element out -- checking whether a
+    // queued job is still waiting (before deciding to cancel it, or
+    // to avoid pushing a duplicate) had no read-only way in, short
+    // of scanning toVector() by hand. Heap order gives no search
+    // shortcut, so this is a linear scan like remove()'s.
+    bool contains(const T& value) const {
+        return std::find(data_.begin(), data_.end(), value) != data_.end();
     }
 
     void clear() { data_.clear(); }
