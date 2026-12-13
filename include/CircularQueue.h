@@ -36,6 +36,19 @@ public:
         return buf_[head_];
     }
 
+    // Read-only membership query, matching contains() on the lists,
+    // trees, hash table and heap: checking whether a value is still
+    // queued used to mean dequeuing everything ahead of it. Scans
+    // only the size_ live slots in queue order from the (possibly
+    // wrapped) head, so a value already dequeued -- or left behind
+    // in the buffer by clear() -- never matches. False when empty.
+    bool contains(const T& value) const {
+        for (std::size_t i = 0; i < size_; ++i) {
+            if (buf_[(head_ + i) % buf_.size()] == value) return true;
+        }
+        return false;
+    }
+
     // Empty the queue so it can be reused: the head goes back to the
     // start of the buffer, so a wrapped queue reads in order again
     // after clearing. Capacity is kept, like the other structures'

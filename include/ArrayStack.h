@@ -23,6 +23,15 @@ public:
         return data_.back();
     }
 
+    // Read-only membership query, matching contains() on the lists,
+    // trees, hash table and heap: checking whether a value is still
+    // on the stack used to mean popping everything above it (or
+    // below it) and pushing it back. Linear scan, false when empty.
+    bool contains(const T& value) const {
+        for (const T& v : data_) if (v == value) return true;
+        return false;
+    }
+
     // Empty the stack so it can be reused; capacity is kept, like
     // the other structures' clear() (HashTable, Graph, both lists).
     void clear() { data_.clear(); }

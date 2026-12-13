@@ -54,6 +54,7 @@ int main() {
     ArrayStack<int> stack;
     stack.push(1); stack.push(2); stack.push(3);
     std::cout << "pop -> " << stack.pop() << ", peek -> " << stack.peek() << "\n";
+    std::cout << "contains(1)=" << stack.contains(1) << ", contains(3)=" << stack.contains(3) << "\n";
     stack.clear();
     std::cout << "clear():  size=" << stack.size() << ", empty=" << stack.empty() << "\n";
     stack.push(9);                                  // the same stack is reusable
@@ -63,6 +64,7 @@ int main() {
     CircularQueue<int> queue(4);
     queue.enqueue(7); queue.enqueue(8); queue.enqueue(9);
     std::cout << "dequeue -> " << queue.dequeue() << ", peek -> " << queue.peek() << "\n";
+    std::cout << "contains(9)=" << queue.contains(9) << ", contains(7)=" << queue.contains(7) << "\n";
     queue.clear();
     std::cout << "clear():  size=" << queue.size() << ", empty=" << queue.empty() << "\n";
     queue.enqueue(42);                              // the same queue is reusable

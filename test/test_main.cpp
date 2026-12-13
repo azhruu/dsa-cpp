@@ -172,6 +172,20 @@ void testArrayStack() {
     CHECK(stack.peek() == 9);
     CHECK(stack.pop() == 9);
     CHECK(stack.empty());
+
+    // contains(value): read-only membership, stack untouched.
+    CHECK(!stack.contains(9));                  // empty: false, no throw
+    stack.push(10); stack.push(20); stack.push(20);
+    CHECK(stack.contains(10));                  // the bottom
+    CHECK(stack.contains(20));                  // the top (duplicated)
+    CHECK(!stack.contains(99));                 // never there
+    CHECK(stack.size() == 3);                   // nothing was popped
+    CHECK(stack.pop() == 20);
+    CHECK(stack.contains(20));                  // the other copy survives
+    CHECK(stack.pop() == 20);
+    CHECK(!stack.contains(20));                 // both gone now
+    stack.clear();
+    CHECK(!stack.contains(10));                 // cleared: no match
 }
 
 void testCircularQueue() {
@@ -225,6 +239,31 @@ void testCircularQueue() {
     CHECK(zeroCap.empty());
     CHECK(big.dequeue() == 100);
     CHECK(big.empty());
+
+    // contains(value): read-only membership over the live slots
+    // only, in queue order from a wrapped head -- a dequeued or
+    // cleared value left behind in the buffer must not match.
+    CHECK(!queue.contains(42));                 // empty: false, no throw
+    CircularQueue<int> wrapped(4);
+    wrapped.enqueue(1); wrapped.enqueue(2);
+    wrapped.enqueue(3); wrapped.enqueue(4);
+    CHECK(wrapped.dequeue() == 1);
+    CHECK(wrapped.dequeue() == 2);
+    wrapped.enqueue(5); wrapped.enqueue(6);     // head wrapped, live: 3 4 5 6
+    CHECK(wrapped.contains(3));                 // the front
+    CHECK(wrapped.contains(6));                 // the back, past the wrap
+    CHECK(!wrapped.contains(1));                // dequeued: stale slot
+    CHECK(!wrapped.contains(2));                // dequeued: stale slot
+    CHECK(!wrapped.contains(99));               // never there
+    CHECK(wrapped.size() == 4);                 // nothing was dequeued
+    CHECK(wrapped.peek() == 3);
+    wrapped.clear();
+    CHECK(!wrapped.contains(5));                // cleared: no match
+    wrapped.enqueue(5); wrapped.enqueue(5);
+    CHECK(wrapped.dequeue() == 5);
+    CHECK(wrapped.contains(5));                 // the other copy survives
+    CHECK(wrapped.dequeue() == 5);
+    CHECK(!wrapped.contains(5));                // both gone now
 }
 
 // ---------------------------------------------------------------- trees
