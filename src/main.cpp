@@ -84,6 +84,8 @@ int main() {
               << ", size=" << bst.size() << ", height=" << bst.height() << "\n";
     std::cout << "insert dup 30 -> " << bst.insert(30)
               << ", min=" << bst.min() << ", max=" << bst.max() << "\n";
+    std::cout << "floor(55)=" << bst.floor(55).value()
+              << ", ceil(55)=" << bst.ceil(55).value() << "\n";
     bst.erase(20);                                     // leaf
     std::cout << "erase leaf 20:      " << bst.toString() << "\n";
     bst.erase(30);                                     // one child left (40)
@@ -105,6 +107,8 @@ int main() {
     std::cout << "contains(4)=" << avl.contains(4) << ", contains(9)=" << avl.contains(9)
               << ", insert dup 3 -> " << avl.insert(3)
               << ", min=" << avl.min() << ", max=" << avl.max() << "\n";
+    std::cout << "floor(0)=" << (avl.floor(0).has_value() ? "set" : "none")
+              << ", ceil(0)=" << avl.ceil(0).value() << "\n";
     avl.erase(4);                                      // root, two children
     std::cout << "erase root 4: " << avl.toString() << ", height=" << avl.height()
               << ", balanced=" << avl.isBalanced() << "\n";

@@ -289,6 +289,18 @@ void testBinarySearchTree() {
     CHECK(bst.min() == 20);
     CHECK(bst.max() == 80);
 
+    // floor()/ceil() find the nearest stored value to a probe:
+    // exact hits return the probe, gaps round to the neighbour,
+    // and probes outside the range have no neighbour on that side.
+    CHECK(bst.floor(50).value() == 50);        // exact hit
+    CHECK(bst.ceil(50).value() == 50);
+    CHECK(bst.floor(55).value() == 50);        // gap rounds down
+    CHECK(bst.ceil(55).value() == 60);         // gap rounds up
+    CHECK(!bst.floor(10).has_value());         // below the minimum
+    CHECK(bst.ceil(10).value() == 20);
+    CHECK(bst.floor(90).value() == 80);
+    CHECK(!bst.ceil(90).has_value());          // above the maximum
+
     CHECK(bst.erase(20));                      // leaf
     CHECK(bst.erase(30));                      // one child (40)
     CHECK(bst.erase(50));                      // two children (root)
@@ -303,6 +315,8 @@ void testBinarySearchTree() {
     CHECK(bst.height() == -1);
     CHECK(bst.inorder().empty());
     CHECK(bst.levelOrder().empty());
+    CHECK(!bst.floor(50).has_value());         // empty tree: no neighbour
+    CHECK(!bst.ceil(50).has_value());
     bool threwMin = false, threwMax = false;
     try { bst.min(); } catch (const std::runtime_error&) { threwMin = true; }
     try { bst.max(); } catch (const std::runtime_error&) { threwMax = true; }
@@ -331,6 +345,13 @@ void testAVLTree() {
     // min()/max() read the ends without a full traversal.
     CHECK(avl.min() == 1);
     CHECK(avl.max() == 7);
+    // floor()/ceil() nearest-value queries, as on the plain BST.
+    CHECK(avl.floor(4).value() == 4);          // exact hit
+    CHECK(avl.ceil(4).value() == 4);
+    CHECK(!avl.floor(0).has_value());          // below the minimum
+    CHECK(avl.ceil(0).value() == 1);
+    CHECK(avl.floor(99).value() == 7);
+    CHECK(!avl.ceil(99).has_value());          // above the maximum
 
     avl.erase(4);                              // root, two children
     CHECK(avl.isBalanced());

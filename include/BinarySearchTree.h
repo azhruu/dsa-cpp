@@ -1,5 +1,6 @@
 #pragma once
 #include <cstddef>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -132,6 +133,44 @@ public:
         Node* cur = root_;
         while (cur->right) cur = cur->right;
         return cur->data;
+    }
+
+
+    // Nearest stored value at or below / at or above a probe, in
+    // O(height): floor() is the greatest value <= probe and
+    // ceil() the smallest >= probe, so an exact hit returns the
+    // probe itself and a probe outside the stored range returns
+    // std::nullopt on the empty side. contains() only answers
+    // exact hits, so "closest value to X" used to mean building a
+    // whole inorder traversal and scanning it.
+    std::optional<T> floor(const T& probe) const {
+        std::optional<T> best;
+        Node* cur = root_;
+        while (cur) {
+            if (probe < cur->data) {
+                cur = cur->left;
+            } else {
+                best = cur->data;
+                if (!(cur->data < probe)) break;  // exact hit
+                cur = cur->right;
+            }
+        }
+        return best;
+    }
+
+    std::optional<T> ceil(const T& probe) const {
+        std::optional<T> best;
+        Node* cur = root_;
+        while (cur) {
+            if (cur->data < probe) {
+                cur = cur->right;
+            } else {
+                best = cur->data;
+                if (!(probe < cur->data)) break;  // exact hit
+                cur = cur->left;
+            }
+        }
+        return best;
     }
 
     std::vector<T> inorder() const { std::vector<T> out; inorder(root_, out); return out; }
