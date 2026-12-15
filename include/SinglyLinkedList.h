@@ -51,6 +51,24 @@ public:
         return cur->data;
     }
 
+    // Insert before the element currently at index (index == size
+    // appends), matching DoublyLinkedList::insert — this list's
+    // header has always promised insert-at-index, but the only ways
+    // in were pushFront/pushBack, so placing a value in the middle
+    // meant rebuilding the list. Walks to the node before the gap,
+    // O(index); an index past the end throws, like the doubly
+    // linked list, instead of silently appending.
+    void insert(std::size_t index, const T& value) {
+        if (index > size_) throw std::out_of_range("index out of range");
+        if (index == 0) { pushFront(value); return; }
+        Node* cur = head_;
+        for (std::size_t i = 0; i + 1 < index; ++i) cur = cur->next;
+        Node* n = new Node(value);
+        n->next = cur->next;
+        cur->next = n;
+        ++size_;
+    }
+
     bool erase(const T& value) {
         if (!head_) return false;
         if (head_->data == value) {

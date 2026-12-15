@@ -90,6 +90,23 @@ void testSinglyLinkedList() {
     CHECK(list.empty());
     CHECK(list.size() == 0);
     CHECK(!list.contains(1));
+
+    // insert(index) places a value in the middle, matching
+    // DoublyLinkedList::insert: index 0 is the head, index == size
+    // appends, and past the end throws instead of appending.
+    list.insert(0, 10);                        // into an empty list
+    list.insert(1, 30);                        // append at size
+    list.insert(1, 20);                        // middle
+    CHECK(list.toString() == "[10 -> 20 -> 30]");
+    CHECK(list.size() == 3);
+    CHECK(list.front() == 10);
+    CHECK(list.back() == 30);
+    list.insert(0, 5);
+    CHECK(list.toString() == "[5 -> 10 -> 20 -> 30]");
+    bool threwInsert = false;
+    try { list.insert(99, 1); } catch (const std::out_of_range&) { threwInsert = true; }
+    CHECK(threwInsert);
+    CHECK(list.size() == 4);                   // failed insert changed nothing
 }
 
 void testDoublyLinkedList() {

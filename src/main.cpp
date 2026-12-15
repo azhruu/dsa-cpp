@@ -26,7 +26,8 @@ static std::string join(const std::vector<T>& v) {
 int main() {
     std::cout << "=== SinglyLinkedList ===\n";
     SinglyLinkedList<int> list;
-    list.pushBack(10); list.pushBack(20); list.pushBack(30);
+    list.pushBack(10); list.pushBack(30);
+    list.insert(1, 20);                    // [10 -> 20 -> 30]
     list.pushFront(5);
     std::cout << "list:       " << list.toString() << "\n";
     std::cout << "front=" << list.front() << ", back=" << list.back() << "\n";

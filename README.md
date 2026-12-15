@@ -10,7 +10,7 @@
 
 | Area | Structures |
 |---|---|
-| Lists | Singly Linked List (push/erase/find/reverse, destructor-cleaned) |
+| Lists | Singly Linked List (push/insert at index/erase/find/reverse, destructor-cleaned) |
 | Lists | Doubly Linked List (bidirectional, insert at index, forward/backward traversal) |
 | Stacks | Array Stack (LIFO, exception on underflow, contains(value) membership check, clear() to empty and reuse) |
 | Queues | Circular Queue (growable ring buffer, contains(value) membership check over the live slots, clear() to empty and reuse) |
