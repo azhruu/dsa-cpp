@@ -36,6 +36,8 @@ int main() {
     list.reverse();
     std::cout << "reversed:   " << list.toString() << "\n";
     std::cout << "size=" << list.size() << ", contains(15)=" << list.contains(15) << "\n";
+    std::cout << "popFront -> " << list.popFront() << ", popBack -> " << list.popBack()
+              << ", left: " << list.toString() << "\n";
 
     std::cout << "\n=== DoublyLinkedList ===\n";
     DoublyLinkedList<int> dlist;
@@ -50,6 +52,8 @@ int main() {
     dlist.reverse();
     std::cout << "reversed:   " << dlist.toString() << "\n";
     std::cout << "size=" << dlist.size() << ", contains(10)=" << dlist.contains(10) << "\n";
+    std::cout << "popFront -> " << dlist.popFront() << ", popBack -> " << dlist.popBack()
+              << ", left: " << dlist.toString() << "\n";
 
     std::cout << "\n=== ArrayStack ===\n";
     ArrayStack<int> stack;

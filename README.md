@@ -10,8 +10,8 @@
 
 | Area | Structures |
 |---|---|
-| Lists | Singly Linked List (push/insert at index/erase/find/reverse, destructor-cleaned) |
-| Lists | Doubly Linked List (bidirectional, insert at index, forward/backward traversal) |
+| Lists | Singly Linked List (push/pop at both ends, insert at index/erase/find/reverse, destructor-cleaned) |
+| Lists | Doubly Linked List (bidirectional, push/pop at both ends, insert at index, forward/backward traversal) |
 | Stacks | Array Stack (LIFO, exception on underflow, contains(value) membership check, clear() to empty and reuse) |
 | Queues | Circular Queue (growable ring buffer, contains(value) membership check over the live slots, clear() to empty and reuse) |
 | Trees | Binary Search Tree (insert/search/erase, inorder/preorder/postorder/level-order traversals, min()/max() end reads, floor()/ceil() nearest-value queries) |
@@ -32,7 +32,7 @@ Or with CMake (same compiler flags, out-of-source build):
 cmake -S . -B build
 cmake --build build
 ./build/demo          # printed demo of every structure
-ctest --test-dir build   # the 480-check test suite
+ctest --test-dir build   # the 515-check test suite
 ```
 
 Requires any C++17 compiler (g++ / clang++) and CMake 3.16+ for the CMake path.
@@ -43,7 +43,7 @@ Requires any C++17 compiler (g++ / clang++) and CMake 3.16+ for the CMake path.
 ./test.sh         # compiles test/test_main.cpp and runs it
 ```
 
-`test/test_main.cpp` is an assertion-based test main for every structure — 480 checks covering list/stack/queue operations (including front()/back() end reads on both linked lists with empty-list exceptions, clear() to empty and reuse on the stack and the queue including after the queue head has wrapped, contains() membership on both (bottom/top and front/back, duplicates, and dequeued or cleared queue values left in the buffer not matching), empty-pop exceptions, queue growth and a zero-capacity queue falling back to the default instead of crashing on its first enqueue), BST/AVL traversals (including level-order breadth-first order, a degenerate BST chain, and empty-tree level order), balance, min()/max() end reads (including after erases and empty-tree exceptions) and floor()/ceil() nearest-value queries (exact hit, gap, out-of-range and empty-tree cases), heap ordering, arbitrary-value remove() (middle, root, duplicate, missing and empty cases), contains() membership (root, leaf, missing, duplicate-after-remove and empty cases) and heap sort, hash-table collisions, rehashing and entries()/keys()/values() enumeration (including empty-table enumeration after clear()), and graph BFS/DFS, bfsDistances() hop counts, in/out-degree and degree() total-degree queries (including a self-loop counting 2), inNeighbours() predecessors, edge listing, reverse() transpose (including weight preservation), connectedComponents() weakly connected groups, isConnected() single-piece check (including the empty graph and an isolated vertex), isUndirected() symmetry query, undirected edge removal and vertex removal, setEdgeWeight() re-pricing (including rejection of a missing edge and of a negative weight, and pricing an unweighted edge) plus Dijkstra distances and path reconstruction. Any failure prints the section and line and exits non-zero. `src/main.cpp` remains the printed demo; the tests are the verification.
+`test/test_main.cpp` is an assertion-based test main for every structure — 515 checks covering list/stack/queue operations (including front()/back() end reads and popFront()/popBack() end removals on both linked lists (including popping the last element, empty-list exceptions and reuse after popping dry), clear() to empty and reuse on the stack and the queue including after the queue head has wrapped, contains() membership on both (bottom/top and front/back, duplicates, and dequeued or cleared queue values left in the buffer not matching), empty-pop exceptions, queue growth and a zero-capacity queue falling back to the default instead of crashing on its first enqueue), BST/AVL traversals (including level-order breadth-first order, a degenerate BST chain, and empty-tree level order), balance, min()/max() end reads (including after erases and empty-tree exceptions) and floor()/ceil() nearest-value queries (exact hit, gap, out-of-range and empty-tree cases), heap ordering, arbitrary-value remove() (middle, root, duplicate, missing and empty cases), contains() membership (root, leaf, missing, duplicate-after-remove and empty cases) and heap sort, hash-table collisions, rehashing and entries()/keys()/values() enumeration (including empty-table enumeration after clear()), and graph BFS/DFS, bfsDistances() hop counts, in/out-degree and degree() total-degree queries (including a self-loop counting 2), inNeighbours() predecessors, edge listing, reverse() transpose (including weight preservation), connectedComponents() weakly connected groups, isConnected() single-piece check (including the empty graph and an isolated vertex), isUndirected() symmetry query, undirected edge removal and vertex removal, setEdgeWeight() re-pricing (including rejection of a missing edge and of a negative weight, and pricing an unweighted edge) plus Dijkstra distances and path reconstruction. Any failure prints the section and line and exits non-zero. `src/main.cpp` remains the printed demo; the tests are the verification.
 
 ## Coming next
 

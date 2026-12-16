@@ -6,7 +6,7 @@
 // Generic doubly linked list implemented from scratch (C++17).
 // Each node points both ways, so insert/erase next to a known node and
 // reverse traversal are O(1) / O(n) without rescanning from the head.
-// Operations: push front/back, front/back peek, insert at index, erase value, find,
+// Operations: push/pop front/back, front/back peek, insert at index, erase value, find,
 // reverse, forward and backward traversal.
 template <typename T>
 class DoublyLinkedList {
@@ -72,6 +72,27 @@ public:
     const T& back() const {
         if (empty()) throw std::runtime_error("list is empty");
         return tail_->data;
+    }
+
+    // Remove and return an end value, the counterparts of
+    // pushFront/pushBack: until now the only way to take an element
+    // out was erase(value), so using the list as a deque meant
+    // reading front()/back() and then erasing by value (which
+    // removes the first match, not necessarily the end one when
+    // duplicates exist). Both are O(1) here via head_/tail_ and
+    // unlink(), and both throw on an empty list, like front()/back().
+    T popFront() {
+        if (empty()) throw std::runtime_error("list is empty");
+        T value = head_->data;
+        unlink(head_);
+        return value;
+    }
+
+    T popBack() {
+        if (empty()) throw std::runtime_error("list is empty");
+        T value = tail_->data;
+        unlink(tail_);
+        return value;
     }
 
     // Insert before the element currently at index (index == size appends).

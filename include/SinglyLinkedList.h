@@ -4,7 +4,8 @@
 #include <string>
 
 // Generic singly linked list implemented from scratch (C++17).
-// Operations: push front/back, front/back peek, insert at index, erase value, find, reverse.
+// Operations: push/pop front/back, front/back peek, insert at index, erase value,
+// find, reverse.
 template <typename T>
 class SinglyLinkedList {
     struct Node {
@@ -49,6 +50,36 @@ public:
         Node* cur = head_;
         while (cur->next) cur = cur->next;
         return cur->data;
+    }
+
+    // Remove and return an end value, the counterparts of
+    // pushFront/pushBack: until now the only way to take an element
+    // out was erase(value), so using the list as a stack or queue
+    // meant reading front()/back() and then erasing by value (which
+    // removes the first match, not necessarily the end one when
+    // duplicates exist). popFront() is O(1); popBack() walks to the
+    // node before the tail, O(n), as there is no tail pointer.
+    // Both throw on an empty list, like front()/back().
+    T popFront() {
+        if (empty()) throw std::runtime_error("list is empty");
+        Node* tmp = head_;
+        T value = tmp->data;
+        head_ = tmp->next;
+        delete tmp;
+        --size_;
+        return value;
+    }
+
+    T popBack() {
+        if (empty()) throw std::runtime_error("list is empty");
+        if (!head_->next) return popFront();   // single element
+        Node* cur = head_;
+        while (cur->next->next) cur = cur->next;
+        T value = cur->next->data;
+        delete cur->next;
+        cur->next = nullptr;
+        --size_;
+        return value;
     }
 
     // Insert before the element currently at index (index == size

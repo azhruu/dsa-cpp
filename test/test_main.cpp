@@ -107,6 +107,27 @@ void testSinglyLinkedList() {
     try { list.insert(99, 1); } catch (const std::out_of_range&) { threwInsert = true; }
     CHECK(threwInsert);
     CHECK(list.size() == 4);                   // failed insert changed nothing
+
+    // popFront()/popBack() remove and return the end values, so the
+    // list works as a stack/queue without erase-by-value (which
+    // would take the first duplicate, not the end one).
+    CHECK(list.popFront() == 5);
+    CHECK(list.toString() == "[10 -> 20 -> 30]");
+    CHECK(list.popBack() == 30);
+    CHECK(list.toString() == "[10 -> 20]");
+    CHECK(list.size() == 2);
+    CHECK(list.popBack() == 20);
+    CHECK(list.popFront() == 10);              // last element either way
+    CHECK(list.empty());
+    bool threwPop = false;
+    try { list.popFront(); } catch (const std::runtime_error&) { threwPop = true; }
+    CHECK(threwPop);
+    threwPop = false;
+    try { list.popBack(); } catch (const std::runtime_error&) { threwPop = true; }
+    CHECK(threwPop);
+    list.pushBack(7);                          // reusable after popping dry
+    CHECK(list.popBack() == 7);
+    CHECK(list.empty());
 }
 
 void testDoublyLinkedList() {
@@ -152,6 +173,31 @@ void testDoublyLinkedList() {
     CHECK(list.toStringReverse() == "[1 <-> 5 <-> 10 <-> 30 <-> 40]");
     CHECK(list.front() == 40);                 // ends swap on reverse
     CHECK(list.back() == 1);
+
+    // popFront()/popBack() remove and return the end values in
+    // O(1), so the list works as a deque without erase-by-value;
+    // both link directions must stay consistent afterwards.
+    CHECK(list.popFront() == 40);
+    CHECK(list.toString() == "[30 <-> 10 <-> 5 <-> 1]");
+    CHECK(list.toStringReverse() == "[1 <-> 5 <-> 10 <-> 30]");
+    CHECK(list.popBack() == 1);
+    CHECK(list.front() == 30);
+    CHECK(list.back() == 5);
+    CHECK(list.size() == 3);
+    CHECK(list.popBack() == 5);
+    CHECK(list.popFront() == 30);
+    CHECK(list.popBack() == 10);               // last element either way
+    CHECK(list.empty());
+    CHECK(list.toString() == "[]");
+    bool threwPop = false;
+    try { list.popFront(); } catch (const std::runtime_error&) { threwPop = true; }
+    CHECK(threwPop);
+    threwPop = false;
+    try { list.popBack(); } catch (const std::runtime_error&) { threwPop = true; }
+    CHECK(threwPop);
+    list.pushFront(9);                         // reusable after popping dry
+    CHECK(list.popBack() == 9);
+    CHECK(list.empty());
 
     list.clear();
     CHECK(list.empty());
