@@ -108,6 +108,21 @@ void testSinglyLinkedList() {
     CHECK(threwInsert);
     CHECK(list.size() == 4);                   // failed insert changed nothing
 
+    // at(index) reads a position without removing it: the ends
+    // match front()/back(), the middle is readable at last, and
+    // an index at or past the end throws.
+    CHECK(list.at(0) == 5);
+    CHECK(list.at(1) == 10);
+    CHECK(list.at(2) == 20);
+    CHECK(list.at(3) == 30);
+    CHECK(list.size() == 4);                   // reading removes nothing
+    bool threwAt = false;
+    try { list.at(4); } catch (const std::out_of_range&) { threwAt = true; }
+    CHECK(threwAt);
+    threwAt = false;
+    try { SinglyLinkedList<int> empty; empty.at(0); } catch (const std::out_of_range&) { threwAt = true; }
+    CHECK(threwAt);
+
     // popFront()/popBack() remove and return the end values, so the
     // list works as a stack/queue without erase-by-value (which
     // would take the first duplicate, not the end one).
@@ -156,6 +171,21 @@ void testDoublyLinkedList() {
     bool threw = false;
     try { list.insert(99, 1); } catch (const std::out_of_range&) { threw = true; }
     CHECK(threw);
+
+    // at(index) reads a position without removing it, walking
+    // from the nearer end: both halves and the ends read back,
+    // and an index at or past the end throws.
+    CHECK(list.at(0) == 5);
+    CHECK(list.at(1) == 10);
+    CHECK(list.at(2) == 20);
+    CHECK(list.at(3) == 30);
+    CHECK(list.size() == 4);                   // reading removes nothing
+    bool threwAt = false;
+    try { list.at(4); } catch (const std::out_of_range&) { threwAt = true; }
+    CHECK(threwAt);
+    threwAt = false;
+    try { DoublyLinkedList<int> empty; empty.at(0); } catch (const std::out_of_range&) { threwAt = true; }
+    CHECK(threwAt);
 
     list.insert(0, 1);
     CHECK(list.toString() == "[1 <-> 5 <-> 10 <-> 20 <-> 30]");
