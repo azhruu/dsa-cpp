@@ -6,7 +6,7 @@
 // Generic doubly linked list implemented from scratch (C++17).
 // Each node points both ways, so insert/erase next to a known node and
 // reverse traversal are O(1) / O(n) without rescanning from the head.
-// Operations: push/pop front/back, front/back peek, insert/read/erase at index,
+// Operations: push/pop front/back, front/back peek, insert/read/update/erase at index,
 // erase value, find, reverse, forward and backward traversal.
 template <typename T>
 class DoublyLinkedList {
@@ -132,6 +132,18 @@ public:
         T value = n->data;
         unlink(n);
         return value;
+    }
+
+    // Replace the element at index (0-based) in place, completing
+    // the positional set insert/at/eraseAt started: updating a
+    // value used to mean eraseAt(index) plus insert(index, value)
+    // -- two walks and a needless allocation -- or rebuilding the
+    // list. Reuses nodeAt(), so it walks from the nearer end;
+    // size and both link directions are untouched, and an index
+    // at or past the end throws std::out_of_range from nodeAt()
+    // and changes nothing.
+    void set(std::size_t index, const T& value) {
+        nodeAt(index)->data = value;
     }
 
     // Erase the first node holding value; returns false if absent.

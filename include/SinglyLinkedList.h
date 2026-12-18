@@ -4,7 +4,7 @@
 #include <string>
 
 // Generic singly linked list implemented from scratch (C++17).
-// Operations: push/pop front/back, front/back peek, insert/read/erase at index,
+// Operations: push/pop front/back, front/back peek, insert/read/update/erase at index,
 // erase value, find, reverse.
 template <typename T>
 class SinglyLinkedList {
@@ -131,6 +131,20 @@ public:
         delete tmp;
         --size_;
         return value;
+    }
+
+    // Replace the element at index (0-based) in place, completing
+    // the positional set insert/at/eraseAt started: updating a
+    // value used to mean eraseAt(index) plus insert(index, value)
+    // -- two walks and a needless allocation -- or rebuilding the
+    // list. Walks from the head, O(index); size and links are
+    // untouched, and an index at or past the end throws
+    // std::out_of_range, like at(), and changes nothing.
+    void set(std::size_t index, const T& value) {
+        if (index >= size_) throw std::out_of_range("index out of range");
+        Node* cur = head_;
+        for (std::size_t i = 0; i < index; ++i) cur = cur->next;
+        cur->data = value;
     }
 
     bool erase(const T& value) {

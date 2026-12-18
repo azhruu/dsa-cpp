@@ -142,6 +142,27 @@ void testSinglyLinkedList() {
     CHECK(threwEraseAt);                       // index == size
     CHECK(list.toString() == "[5 -> 10 -> 20 -> 30]");  // unchanged
 
+    // set(index, value) replaces a position in place: ends and
+    // middle update without changing size, and an index at or
+    // past the end (or on an empty list) throws and changes
+    // nothing. Restored afterwards for the pop checks below.
+    list.set(0, 6);
+    CHECK(list.front() == 6);
+    list.set(3, 33);
+    CHECK(list.back() == 33);
+    list.set(1, 15);
+    CHECK(list.toString() == "[6 -> 15 -> 20 -> 33]");
+    CHECK(list.size() == 4);
+    bool threwSet = false;
+    try { list.set(4, 99); } catch (const std::out_of_range&) { threwSet = true; }
+    CHECK(threwSet);                           // index == size
+    CHECK(list.toString() == "[6 -> 15 -> 20 -> 33]");  // unchanged
+    threwSet = false;
+    try { SinglyLinkedList<int> empty; empty.set(0, 1); } catch (const std::out_of_range&) { threwSet = true; }
+    CHECK(threwSet);                           // empty list
+    list.set(0, 5); list.set(1, 10); list.set(3, 30);
+    CHECK(list.toString() == "[5 -> 10 -> 20 -> 30]");
+
     // popFront()/popBack() remove and return the end values, so the
     // list works as a stack/queue without erase-by-value (which
     // would take the first duplicate, not the end one).
@@ -243,6 +264,29 @@ void testDoublyLinkedList() {
     try { list.eraseAt(5); } catch (const std::out_of_range&) { threwEraseAt = true; }
     CHECK(threwEraseAt);                       // index == size
     CHECK(list.toString() == "[40 <-> 30 <-> 10 <-> 5 <-> 1]");  // unchanged
+
+    // set(index, value) replaces a position in place, walking
+    // from the nearer end: ends and middle update, both link
+    // directions stay consistent, size is unchanged, and an
+    // index at or past the end (or on an empty list) throws and
+    // changes nothing. Restored for the pop checks below.
+    list.set(0, 41);
+    CHECK(list.front() == 41);
+    list.set(4, 2);
+    CHECK(list.back() == 2);
+    list.set(2, 99);
+    CHECK(list.toString() == "[41 <-> 30 <-> 99 <-> 5 <-> 2]");
+    CHECK(list.toStringReverse() == "[2 <-> 5 <-> 99 <-> 30 <-> 41]");
+    CHECK(list.size() == 5);
+    bool threwSet = false;
+    try { list.set(5, 99); } catch (const std::out_of_range&) { threwSet = true; }
+    CHECK(threwSet);                           // index == size
+    CHECK(list.toString() == "[41 <-> 30 <-> 99 <-> 5 <-> 2]");  // unchanged
+    threwSet = false;
+    try { DoublyLinkedList<int> empty; empty.set(0, 1); } catch (const std::out_of_range&) { threwSet = true; }
+    CHECK(threwSet);                           // empty list
+    list.set(0, 40); list.set(2, 10); list.set(4, 1);
+    CHECK(list.toString() == "[40 <-> 30 <-> 10 <-> 5 <-> 1]");
 
     // popFront()/popBack() remove and return the end values in
     // O(1), so the list works as a deque without erase-by-value;
