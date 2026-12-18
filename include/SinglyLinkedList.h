@@ -4,8 +4,8 @@
 #include <string>
 
 // Generic singly linked list implemented from scratch (C++17).
-// Operations: push/pop front/back, front/back peek, insert/read at index, erase value,
-// find, reverse.
+// Operations: push/pop front/back, front/back peek, insert/read/erase at index,
+// erase value, find, reverse.
 template <typename T>
 class SinglyLinkedList {
     struct Node {
@@ -111,6 +111,26 @@ public:
         Node* cur = head_;
         for (std::size_t i = 0; i < index; ++i) cur = cur->next;
         return cur->data;
+    }
+
+    // Remove and return the element at index (0-based), the
+    // positional counterpart of insert(index, value) and at(index):
+    // erase(value) takes the first matching value, so with
+    // duplicates there was no way to remove a specific occurrence
+    // by position. Walks to the node before the gap, O(index);
+    // an index at or past the end throws std::out_of_range,
+    // like at(), and leaves the list unchanged.
+    T eraseAt(std::size_t index) {
+        if (index >= size_) throw std::out_of_range("index out of range");
+        if (index == 0) return popFront();
+        Node* cur = head_;
+        for (std::size_t i = 0; i + 1 < index; ++i) cur = cur->next;
+        Node* tmp = cur->next;
+        T value = tmp->data;
+        cur->next = tmp->next;
+        delete tmp;
+        --size_;
+        return value;
     }
 
     bool erase(const T& value) {

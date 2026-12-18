@@ -123,6 +123,25 @@ void testSinglyLinkedList() {
     try { SinglyLinkedList<int> empty; empty.at(0); } catch (const std::out_of_range&) { threwAt = true; }
     CHECK(threwAt);
 
+    // eraseAt(index) removes by position, not by value: with
+    // duplicates it takes the occurrence at the index, where
+    // erase(value) would take the first match.
+    SinglyLinkedList<int> dup;
+    dup.pushBack(7); dup.pushBack(7); dup.pushBack(7);
+    CHECK(dup.eraseAt(1) == 7);
+    CHECK(dup.toString() == "[7 -> 7]");
+    CHECK(dup.size() == 2);
+    CHECK(dup.eraseAt(0) == 7);                // head by index
+    CHECK(dup.eraseAt(0) == 7);                // last element
+    CHECK(dup.empty());
+    bool threwEraseAt = false;
+    try { dup.eraseAt(0); } catch (const std::out_of_range&) { threwEraseAt = true; }
+    CHECK(threwEraseAt);                       // empty list
+    threwEraseAt = false;
+    try { list.eraseAt(4); } catch (const std::out_of_range&) { threwEraseAt = true; }
+    CHECK(threwEraseAt);                       // index == size
+    CHECK(list.toString() == "[5 -> 10 -> 20 -> 30]");  // unchanged
+
     // popFront()/popBack() remove and return the end values, so the
     // list works as a stack/queue without erase-by-value (which
     // would take the first duplicate, not the end one).
@@ -203,6 +222,27 @@ void testDoublyLinkedList() {
     CHECK(list.toStringReverse() == "[1 <-> 5 <-> 10 <-> 30 <-> 40]");
     CHECK(list.front() == 40);                 // ends swap on reverse
     CHECK(list.back() == 1);
+
+    // eraseAt(index) removes by position, not by value: with
+    // duplicates it takes the occurrence at the index, and both
+    // link directions plus head_/tail_ stay consistent.
+    DoublyLinkedList<int> dup;
+    dup.pushBack(7); dup.pushBack(8); dup.pushBack(7);
+    CHECK(dup.eraseAt(2) == 7);                // the second 7, by index
+    CHECK(dup.toString() == "[7 <-> 8]");
+    CHECK(dup.toStringReverse() == "[8 <-> 7]");
+    CHECK(dup.back() == 8);
+    CHECK(dup.eraseAt(0) == 7);                // head by index
+    CHECK(dup.front() == 8);
+    CHECK(dup.eraseAt(0) == 8);                // last element
+    CHECK(dup.empty());
+    bool threwEraseAt = false;
+    try { dup.eraseAt(0); } catch (const std::out_of_range&) { threwEraseAt = true; }
+    CHECK(threwEraseAt);                       // empty list
+    threwEraseAt = false;
+    try { list.eraseAt(5); } catch (const std::out_of_range&) { threwEraseAt = true; }
+    CHECK(threwEraseAt);                       // index == size
+    CHECK(list.toString() == "[40 <-> 30 <-> 10 <-> 5 <-> 1]");  // unchanged
 
     // popFront()/popBack() remove and return the end values in
     // O(1), so the list works as a deque without erase-by-value;
