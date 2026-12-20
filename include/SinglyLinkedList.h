@@ -1,5 +1,6 @@
 #pragma once
 #include <cstddef>
+#include <optional>
 #include <stdexcept>
 #include <string>
 
@@ -163,6 +164,19 @@ public:
         for (Node* cur = head_; cur; cur = cur->next)
             if (cur->data == value) return true;
         return false;
+    }
+
+    // Position of the first occurrence of value, as an optional
+    // index (nullopt when absent, including on an empty list).
+    // contains() only answers yes/no, so feeding a found value
+    // into the positional at()/set()/eraseAt() meant walking the
+    // list by hand; duplicates report the first match, matching
+    // erase(value). O(n) scan from the head.
+    std::optional<std::size_t> indexOf(const T& value) const {
+        std::size_t i = 0;
+        for (Node* cur = head_; cur; cur = cur->next, ++i)
+            if (cur->data == value) return i;
+        return std::nullopt;
     }
 
     void reverse() {

@@ -31,7 +31,7 @@ int main() {
     list.pushFront(5);
     std::cout << "list:       " << list.toString() << "\n";
     std::cout << "front=" << list.front() << ", back=" << list.back() << "\n";
-    std::cout << "at(2)=" << list.at(2) << "\n";
+    std::cout << "at(2)=" << list.at(2) << ", indexOf(20)=" << *list.indexOf(20) << "\n";
     list.set(2, 25);
     std::cout << "set(2, 25): " << list.toString() << "\n";
     std::cout << "eraseAt(2) -> " << list.eraseAt(2) << ": " << list.toString() << "\n";
@@ -49,7 +49,7 @@ int main() {
     std::cout << "list:       " << dlist.toString() << "\n";
     std::cout << "backwards:  " << dlist.toStringReverse() << "\n";
     std::cout << "front=" << dlist.front() << ", back=" << dlist.back() << "\n";
-    std::cout << "at(2)=" << dlist.at(2) << "\n";
+    std::cout << "at(2)=" << dlist.at(2) << ", indexOf(20)=" << *dlist.indexOf(20) << "\n";
     dlist.set(2, 25);
     std::cout << "set(2, 25): " << dlist.toString() << "\n";
     std::cout << "eraseAt(2) -> " << dlist.eraseAt(2) << ": " << dlist.toString() << "\n";

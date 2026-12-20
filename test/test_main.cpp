@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <iostream>
 #include <limits>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -163,6 +164,19 @@ void testSinglyLinkedList() {
     list.set(0, 5); list.set(1, 10); list.set(3, 30);
     CHECK(list.toString() == "[5 -> 10 -> 20 -> 30]");
 
+    // indexOf(value) reports the first occurrence's position so a
+    // found value can feed at()/set()/eraseAt(); absent and empty
+    // give nullopt. List is [5 -> 10 -> 20 -> 30] here.
+    CHECK(list.indexOf(5) == std::optional<std::size_t>(0));
+    CHECK(list.indexOf(20) == std::optional<std::size_t>(2));
+    CHECK(list.indexOf(30) == std::optional<std::size_t>(3));
+    CHECK(list.indexOf(99) == std::nullopt);
+    CHECK(SinglyLinkedList<int>().indexOf(5) == std::nullopt);
+    SinglyLinkedList<int> dupIdx;
+    dupIdx.pushBack(7); dupIdx.pushBack(7); dupIdx.pushBack(7);
+    CHECK(dupIdx.indexOf(7) == std::optional<std::size_t>(0));  // first match
+    CHECK(list.at(*list.indexOf(20)) == 20);  // composes with at()
+
     // popFront()/popBack() remove and return the end values, so the
     // list works as a stack/queue without erase-by-value (which
     // would take the first duplicate, not the end one).
@@ -287,6 +301,19 @@ void testDoublyLinkedList() {
     CHECK(threwSet);                           // empty list
     list.set(0, 40); list.set(2, 10); list.set(4, 1);
     CHECK(list.toString() == "[40 <-> 30 <-> 10 <-> 5 <-> 1]");
+
+    // indexOf(value) reports the first occurrence's position so a
+    // found value can feed at()/set()/eraseAt(); absent and empty
+    // give nullopt. List is [40 <-> 30 <-> 10 <-> 5 <-> 1] here.
+    CHECK(list.indexOf(40) == std::optional<std::size_t>(0));
+    CHECK(list.indexOf(10) == std::optional<std::size_t>(2));
+    CHECK(list.indexOf(1) == std::optional<std::size_t>(4));
+    CHECK(list.indexOf(99) == std::nullopt);
+    CHECK(DoublyLinkedList<int>().indexOf(40) == std::nullopt);
+    DoublyLinkedList<int> dupIdx;
+    dupIdx.pushBack(7); dupIdx.pushBack(7); dupIdx.pushBack(7);
+    CHECK(dupIdx.indexOf(7) == std::optional<std::size_t>(0));  // first match
+    CHECK(list.at(*list.indexOf(10)) == 10);  // composes with at()
 
     // popFront()/popBack() remove and return the end values in
     // O(1), so the list works as a deque without erase-by-value;
