@@ -38,6 +38,7 @@ int main() {
     list.reverse();
     std::cout << "reversed:   " << list.toString() << "\n";
     std::cout << "size=" << list.size() << ", contains(15)=" << list.contains(15) << "\n";
+    std::cout << "count(10)=" << list.count(10) << ", count(15)=" << list.count(15) << "\n";
     std::cout << "popFront -> " << list.popFront() << ", popBack -> " << list.popBack()
               << ", left: " << list.toString() << "\n";
 
@@ -56,6 +57,7 @@ int main() {
     dlist.reverse();
     std::cout << "reversed:   " << dlist.toString() << "\n";
     std::cout << "size=" << dlist.size() << ", contains(10)=" << dlist.contains(10) << "\n";
+    std::cout << "count(10)=" << dlist.count(10) << ", count(15)=" << dlist.count(15) << "\n";
     std::cout << "popFront -> " << dlist.popFront() << ", popBack -> " << dlist.popBack()
               << ", left: " << dlist.toString() << "\n";
 

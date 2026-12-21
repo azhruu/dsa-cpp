@@ -174,6 +174,19 @@ public:
         return std::nullopt;
     }
 
+    // How many occurrences of value the list holds (0 when absent,
+    // including on an empty list). contains() only answers yes/no
+    // and indexOf()/erase(value) stop at the first match, so
+    // checking for duplicates -- or knowing how many erase() calls
+    // removing every copy takes -- meant walking the list by hand.
+    // Full O(n) scan, unlike contains(), which exits early.
+    std::size_t count(const T& value) const {
+        std::size_t n = 0;
+        for (Node* cur = head_; cur; cur = cur->next)
+            if (cur->data == value) ++n;
+        return n;
+    }
+
     void reverse() {
         for (Node* cur = head_; cur; cur = cur->prev) {
             Node* tmp = cur->prev;

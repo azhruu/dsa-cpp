@@ -177,6 +177,22 @@ void testSinglyLinkedList() {
     CHECK(dupIdx.indexOf(7) == std::optional<std::size_t>(0));  // first match
     CHECK(list.at(*list.indexOf(20)) == 20);  // composes with at()
 
+    // count(value) tallies every occurrence: contains() stops at
+    // the first match and erase(value) removes only one, so
+    // duplicates were uncountable without a hand walk. Absent and
+    // empty give 0. List is [5 -> 10 -> 20 -> 30], dupIdx [7,7,7].
+    CHECK(list.count(10) == 1);
+    CHECK(list.count(99) == 0);
+    CHECK(SinglyLinkedList<int>().count(5) == 0);
+    CHECK(dupIdx.count(7) == 3);               // all duplicates
+    CHECK(dupIdx.count(8) == 0);
+    CHECK(dupIdx.erase(7));                    // removes one copy
+    CHECK(dupIdx.count(7) == 2);               // one fewer remains
+    SinglyLinkedList<int> single;
+    single.pushBack(42);
+    CHECK(single.count(42) == 1);
+    CHECK(list.size() == 4);                   // counting removes nothing
+
     // popFront()/popBack() remove and return the end values, so the
     // list works as a stack/queue without erase-by-value (which
     // would take the first duplicate, not the end one).
@@ -314,6 +330,23 @@ void testDoublyLinkedList() {
     dupIdx.pushBack(7); dupIdx.pushBack(7); dupIdx.pushBack(7);
     CHECK(dupIdx.indexOf(7) == std::optional<std::size_t>(0));  // first match
     CHECK(list.at(*list.indexOf(10)) == 10);  // composes with at()
+
+    // count(value) tallies every occurrence: contains() stops at
+    // the first match and erase(value) removes only one, so
+    // duplicates were uncountable without a hand walk. Absent and
+    // empty give 0. List is [40 <-> 30 <-> 10 <-> 5 <-> 1].
+    CHECK(list.count(10) == 1);
+    CHECK(list.count(99) == 0);
+    CHECK(DoublyLinkedList<int>().count(40) == 0);
+    CHECK(dupIdx.count(7) == 3);               // all duplicates
+    CHECK(dupIdx.count(8) == 0);
+    CHECK(dupIdx.erase(7));                    // removes one copy
+    CHECK(dupIdx.count(7) == 2);               // one fewer remains
+    DoublyLinkedList<int> single;
+    single.pushBack(42);
+    CHECK(single.count(42) == 1);
+    CHECK(list.size() == 5);                   // counting removes nothing
+    CHECK(list.toStringReverse() == "[1 <-> 5 <-> 10 <-> 30 <-> 40]");
 
     // popFront()/popBack() remove and return the end values in
     // O(1), so the list works as a deque without erase-by-value;
