@@ -193,6 +193,21 @@ void testSinglyLinkedList() {
     CHECK(single.count(42) == 1);
     CHECK(list.size() == 4);                   // counting removes nothing
 
+    // toVector() snapshots every element in list order: toString()
+    // only gave text, so copying or totalling meant parsing it.
+    // Empty gives an empty vector, duplicates are kept, and the
+    // snapshot is a copy both ways.
+    CHECK(list.toVector() == std::vector<int>({5, 10, 20, 30}));
+    CHECK(SinglyLinkedList<int>().toVector().empty());
+    CHECK(single.toVector() == std::vector<int>({42}));
+    CHECK(dupIdx.toVector() == std::vector<int>({7, 7}));
+    std::vector<int> snap = list.toVector();
+    snap[0] = 999;
+    CHECK(list.front() == 5);                  // editing the copy is safe
+    list.pushBack(40);
+    CHECK(snap.size() == 4);                   // later pushes do not leak in
+    CHECK(list.popBack() == 40);               // restore [5 -> 10 -> 20 -> 30]
+
     // popFront()/popBack() remove and return the end values, so the
     // list works as a stack/queue without erase-by-value (which
     // would take the first duplicate, not the end one).
@@ -346,6 +361,21 @@ void testDoublyLinkedList() {
     single.pushBack(42);
     CHECK(single.count(42) == 1);
     CHECK(list.size() == 5);                   // counting removes nothing
+
+    // toVector() snapshots every element in list order: toString()
+    // only gave text, so copying or totalling meant parsing it.
+    // Empty gives an empty vector, duplicates are kept, and the
+    // snapshot is a copy both ways.
+    CHECK(list.toVector() == std::vector<int>({40, 30, 10, 5, 1}));
+    CHECK(DoublyLinkedList<int>().toVector().empty());
+    CHECK(single.toVector() == std::vector<int>({42}));
+    CHECK(dupIdx.toVector() == std::vector<int>({7, 7}));
+    std::vector<int> snap = list.toVector();
+    snap[0] = 999;
+    CHECK(list.front() == 40);                 // editing the copy is safe
+    list.pushBack(50);
+    CHECK(snap.size() == 5);                   // later pushes do not leak in
+    CHECK(list.popBack() == 50);               // restore the list
     CHECK(list.toStringReverse() == "[1 <-> 5 <-> 10 <-> 30 <-> 40]");
 
     // popFront()/popBack() remove and return the end values in

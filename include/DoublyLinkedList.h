@@ -3,12 +3,13 @@
 #include <optional>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 // Generic doubly linked list implemented from scratch (C++17).
 // Each node points both ways, so insert/erase next to a known node and
 // reverse traversal are O(1) / O(n) without rescanning from the head.
 // Operations: push/pop front/back, front/back peek, insert/read/update/erase at index,
-// erase value, find, reverse, forward and backward traversal.
+// erase value, find, reverse, toVector snapshot, forward and backward traversal.
 template <typename T>
 class DoublyLinkedList {
     struct Node {
@@ -185,6 +186,21 @@ public:
         for (Node* cur = head_; cur; cur = cur->next)
             if (cur->data == value) ++n;
         return n;
+    }
+
+    // Snapshot of every element in list order, head first (empty
+    // list gives an empty vector). toString() was the only way to
+    // see the whole list, and it returns text, so copying,
+    // sorting or totalling the elements meant parsing that text
+    // or walking at(i) in a loop -- O(n^2) on the singly linked
+    // list. The vector is a copy: changing it, or the list after
+    // taking it, does not affect the other. O(n), reserved up
+    // front from size_.
+    std::vector<T> toVector() const {
+        std::vector<T> out;
+        out.reserve(size_);
+        for (Node* cur = head_; cur; cur = cur->next) out.push_back(cur->data);
+        return out;
     }
 
     void reverse() {
