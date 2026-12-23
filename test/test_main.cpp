@@ -453,6 +453,22 @@ void testArrayStack() {
     CHECK(!stack.contains(20));                 // both gone now
     stack.clear();
     CHECK(!stack.contains(10));                 // cleared: no match
+
+    // toVector() snapshots every element bottom to top (push
+    // order), duplicates kept; peek() alone only reads the top.
+    CHECK(stack.toVector().empty());            // empty: empty vector
+    stack.push(10); stack.push(20); stack.push(20);
+    CHECK(stack.toVector() == std::vector<int>({10, 20, 20}));
+    CHECK(stack.size() == 3);                   // nothing was popped
+    CHECK(stack.peek() == 20);
+    std::vector<int> snap = stack.toVector();
+    snap[0] = 99;                               // snapshot is a copy...
+    CHECK(stack.contains(10));                  // ...so the stack is intact
+    CHECK(!stack.contains(99));
+    CHECK(stack.pop() == 20);
+    CHECK(snap == std::vector<int>({99, 20, 20}));  // and vice versa
+    stack.clear();
+    CHECK(stack.toVector().empty());            // cleared: empty again
 }
 
 void testCircularQueue() {
@@ -531,6 +547,27 @@ void testCircularQueue() {
     CHECK(wrapped.contains(5));                 // the other copy survives
     CHECK(wrapped.dequeue() == 5);
     CHECK(!wrapped.contains(5));                // both gone now
+
+    // toVector() snapshots every element front to back (dequeue
+    // order) over the live slots only, past a wrapped head;
+    // peek() alone only reads the front.
+    CHECK(wrapped.toVector().empty());          // empty: empty vector
+    wrapped.enqueue(1); wrapped.enqueue(2);
+    wrapped.enqueue(3); wrapped.enqueue(4);
+    CHECK(wrapped.dequeue() == 1);
+    CHECK(wrapped.dequeue() == 2);
+    wrapped.enqueue(5); wrapped.enqueue(5);     // head wrapped, live: 3 4 5 5
+    CHECK(wrapped.toVector() == std::vector<int>({3, 4, 5, 5}));
+    CHECK(wrapped.size() == 4);                 // nothing was dequeued
+    CHECK(wrapped.peek() == 3);
+    std::vector<int> snap = wrapped.toVector();
+    snap[0] = 99;                               // snapshot is a copy...
+    CHECK(wrapped.peek() == 3);                 // ...so the queue is intact
+    CHECK(!wrapped.contains(99));
+    CHECK(wrapped.dequeue() == 3);
+    CHECK(snap == std::vector<int>({99, 4, 5, 5}));  // and vice versa
+    wrapped.clear();
+    CHECK(wrapped.toVector().empty());          // cleared: no stale slots
 }
 
 // ---------------------------------------------------------------- trees

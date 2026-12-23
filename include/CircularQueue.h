@@ -49,6 +49,23 @@ public:
         return false;
     }
 
+    // Snapshot of every element, front to back (dequeue order), as
+    // a copy -- matching toVector() on both lists. peek() only reads
+    // the front, so copying, printing or totalling the whole queue
+    // used to mean dequeuing everything and enqueueing it back.
+    // Reads only the size_ live slots from the (possibly wrapped)
+    // head, so dequeued or cleared values left in the buffer never
+    // appear; the snapshot is independent both ways and an empty
+    // queue gives an empty vector.
+    std::vector<T> toVector() const {
+        std::vector<T> out;
+        out.reserve(size_);
+        for (std::size_t i = 0; i < size_; ++i) {
+            out.push_back(buf_[(head_ + i) % buf_.size()]);
+        }
+        return out;
+    }
+
     // Empty the queue so it can be reused: the head goes back to the
     // start of the buffer, so a wrapped queue reads in order again
     // after clearing. Capacity is kept, like the other structures'

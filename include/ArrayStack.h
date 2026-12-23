@@ -32,6 +32,13 @@ public:
         return false;
     }
 
+    // Snapshot of every element, bottom to top (push order), as a
+    // copy -- matching toVector() on both lists. peek() only reads
+    // the top, so copying, printing or totalling the whole stack
+    // used to mean popping everything and pushing it back. The
+    // snapshot is independent both ways; empty gives an empty vector.
+    std::vector<T> toVector() const { return data_; }
+
     // Empty the stack so it can be reused; capacity is kept, like
     // the other structures' clear() (HashTable, Graph, both lists).
     void clear() { data_.clear(); }
