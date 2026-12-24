@@ -66,6 +66,21 @@ public:
         return out;
     }
 
+    // How many occurrences of a value the queue holds, matching
+    // count() on both lists: contains() only answers yes/no, so
+    // checking for duplicates -- or knowing how many dequeue()
+    // calls removing every copy takes -- meant scanning a
+    // toVector() snapshot by hand. Scans only the size_ live slots
+    // from the (possibly wrapped) head, so dequeued or cleared
+    // values left in the buffer never count; 0 when absent/empty.
+    std::size_t count(const T& value) const {
+        std::size_t n = 0;
+        for (std::size_t i = 0; i < size_; ++i) {
+            if (buf_[(head_ + i) % buf_.size()] == value) ++n;
+        }
+        return n;
+    }
+
     // Empty the queue so it can be reused: the head goes back to the
     // start of the buffer, so a wrapped queue reads in order again
     // after clearing. Capacity is kept, like the other structures'

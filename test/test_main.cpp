@@ -469,6 +469,19 @@ void testArrayStack() {
     CHECK(snap == std::vector<int>({99, 20, 20}));  // and vice versa
     stack.clear();
     CHECK(stack.toVector().empty());            // cleared: empty again
+
+    // count(value): occurrence tally; contains() only answers
+    // yes/no, so duplicates could not be told apart.
+    CHECK(stack.count(20) == 0);                // empty: 0, no throw
+    stack.push(10); stack.push(20); stack.push(20);
+    CHECK(stack.count(10) == 1);
+    CHECK(stack.count(20) == 2);                // both copies
+    CHECK(stack.count(99) == 0);                // never there
+    CHECK(stack.size() == 3);                   // nothing was popped
+    CHECK(stack.pop() == 20);
+    CHECK(stack.count(20) == 1);                // one fewer per pop
+    stack.clear();
+    CHECK(stack.count(10) == 0);                // cleared: no match
 }
 
 void testCircularQueue() {
@@ -568,6 +581,22 @@ void testCircularQueue() {
     CHECK(snap == std::vector<int>({99, 4, 5, 5}));  // and vice versa
     wrapped.clear();
     CHECK(wrapped.toVector().empty());          // cleared: no stale slots
+
+    // count(value): occurrence tally over the live slots only,
+    // past a wrapped head; dequeued/cleared copies never count.
+    CHECK(wrapped.count(5) == 0);               // empty: 0, no throw
+    wrapped.enqueue(5); wrapped.enqueue(5);
+    wrapped.enqueue(6); wrapped.enqueue(5);
+    CHECK(wrapped.dequeue() == 5);              // head moves, live: 5 6 5
+    wrapped.enqueue(5);                         // wraps, live: 5 6 5 5
+    CHECK(wrapped.count(5) == 3);
+    CHECK(wrapped.count(6) == 1);
+    CHECK(wrapped.count(99) == 0);              // never there
+    CHECK(wrapped.size() == 4);                 // nothing was dequeued
+    CHECK(wrapped.dequeue() == 5);
+    CHECK(wrapped.count(5) == 2);               // one fewer per dequeue
+    wrapped.clear();
+    CHECK(wrapped.count(5) == 0);               // cleared: no stale slots
 }
 
 // ---------------------------------------------------------------- trees
