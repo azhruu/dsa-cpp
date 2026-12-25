@@ -12,9 +12,10 @@
 // The Compare functor decides which element has priority: std::less<T>
 // makes a max-heap (largest on top), std::greater<T> a min-heap.
 // Operations: push, pop (removes and returns the top), remove (one
-// occurrence of an arbitrary value), contains, top, size, empty,
-// heapify-from-vector construction, an isHeap check, and heapSort.
-// push/pop run in O(log n), remove/contains in O(n) to find the
+// occurrence of an arbitrary value), contains, count, top, size,
+// empty, heapify-from-vector construction, an isHeap check, and
+// heapSort. push/pop run in O(log n), remove/contains/count in
+// O(n) to find the
 // value (remove then O(log n) to restore the heap); building from a
 // vector runs in O(n).
 template <typename T, typename Compare = std::less<T>>
@@ -116,6 +117,18 @@ public:
     // shortcut, so this is a linear scan like remove()'s.
     bool contains(const T& value) const {
         return std::find(data_.begin(), data_.end(), value) != data_.end();
+    }
+
+    // How many occurrences of value the heap holds (0 when absent
+    // or empty), matching count() on the lists, stack and queue.
+    // contains() only answers yes/no and remove() takes one copy
+    // out, so checking for duplicates -- or knowing how many
+    // remove() calls cancelling every copy takes -- meant scanning
+    // toVector() by hand. Full O(n) scan, unlike contains() which
+    // exits at the first match; heap order gives no shortcut.
+    std::size_t count(const T& value) const {
+        return static_cast<std::size_t>(
+            std::count(data_.begin(), data_.end(), value));
     }
 
     void clear() { data_.clear(); }

@@ -781,6 +781,21 @@ void testHeap() {
     CHECK(!dupSearch.contains(4));              // both gone now
     CHECK(!single.contains(7));                 // empty: false, no throw
 
+    // count(value) tallies every occurrence: contains() stops at
+    // the first match and remove() takes one copy out, so
+    // duplicates were uncountable without scanning toVector() by
+    // hand. Absent and empty give 0; counting removes nothing.
+    MaxHeap<int> dupCount(std::vector<int>{4, 2, 4, 1, 2, 4});
+    CHECK(dupCount.count(4) == 3);              // all duplicates
+    CHECK(dupCount.count(2) == 2);
+    CHECK(dupCount.count(99) == 0);             // never there
+    CHECK(single.count(7) == 0);                // empty: 0, no throw
+    CHECK(dupCount.remove(4));                  // cancel one copy
+    CHECK(dupCount.count(4) == 2);              // one fewer remains
+    CHECK(dupCount.pop() == 4);                 // the top is a 4
+    CHECK(dupCount.count(4) == 1);
+    CHECK(dupCount.isHeap());                   // counting changed nothing
+
     CHECK(vecEq(Heap<int>::heapSort({9, 3, 7, 1, 8, 2, 6, 4, 5}),
                 std::vector<int>{1, 2, 3, 4, 5, 6, 7, 8, 9}));
     CHECK(Heap<int>::heapSort({}).empty());
